@@ -47,6 +47,7 @@
                     <a href="#inicio" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Início</a>
                     <a href="#como-funciona" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Como Funciona</a>
                     <a href="#simulador" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Simulador</a>
+                    <a href="#calendario" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Calendário</a>
                     <a href="#arquitetura" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Arquitetura & Materiais</a>
                     <a href="#sobre-pap" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Sobre a PAP</a>
                 </nav>
@@ -83,6 +84,7 @@
             <a href="#inicio" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-emerald-600 dark:hover:text-emerald-400">Início</a>
             <a href="#como-funciona" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-emerald-600 dark:hover:text-emerald-400">Como Funciona</a>
             <a href="#simulador" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-emerald-600 dark:hover:text-emerald-400">Simulador</a>
+            <a href="#calendario" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-emerald-600 dark:hover:text-emerald-400">Calendário</a>
             <a href="#arquitetura" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-emerald-600 dark:hover:text-emerald-400">Arquitetura & Materiais</a>
             <a href="#sobre-pap" class="block px-3 py-2 rounded-md text-base font-medium text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-slate-800">Sobre a PAP</a>
         </div>
@@ -235,6 +237,76 @@
             </div>
         </section>
 
+        <!-- Secção Calendário de Consumo Mensal -->
+        <section id="calendario" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 sm:p-12 shadow-xl border border-slate-200 dark:border-slate-800 transition-colors duration-300">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                    <div>
+                        <span class="text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider">Histórico Mensal</span>
+                        <h2 class="text-3xl font-bold text-slate-900 dark:text-white mt-1">Calendário de Consumo do Gato</h2>
+                        <p class="mt-2 text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+                            Acompanhe os dias em que o gato comeu e a quantidade de ração consumida durante o mês.
+                        </p>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <button type="button" id="prev-month-btn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-emerald-500 font-semibold transition-colors">
+                            ◀ Anterior
+                        </button>
+                        <span id="calendar-month-label" class="min-w-[155px] text-center font-bold text-slate-900 dark:text-white">
+                            Mês Ano
+                        </span>
+                        <button type="button" id="next-month-btn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-emerald-500 font-semibold transition-colors">
+                            Seguinte ▶
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Resumo do Mês -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+                    <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Consumido no Mês</p>
+                        <p id="month-total-grams" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">0 g</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Dias em que Comeu</p>
+                        <p id="month-days-ate" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">0 dias</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Média por Dia Ativo</p>
+                        <p id="month-avg-grams" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">0 g</p>
+                    </div>
+                </div>
+
+                <!-- Cabeçalho dos Dias da Semana -->
+                <div class="grid grid-cols-7 gap-2 text-center text-xs font-bold text-slate-500 dark:text-slate-400 pb-2">
+                    <div>Seg</div>
+                    <div>Ter</div>
+                    <div>Qua</div>
+                    <div>Qui</div>
+                    <div>Sex</div>
+                    <div>Sáb</div>
+                    <div>Dom</div>
+                </div>
+
+                <!-- Grelha dos Dias -->
+                <div id="calendar-grid" class="grid grid-cols-7 gap-2"></div>
+
+                <!-- Detalhe do Dia & Registo Manual -->
+                <div class="mt-6 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <p id="calendar-day-detail" class="text-sm text-slate-700 dark:text-slate-300">
+                        Clica num dia do calendário para ver quanto o gato comeu.
+                    </p>
+                    <div class="flex items-center gap-2">
+                        <input type="number" id="calendar-manual-grams" min="5" max="300" step="5" value="25" class="w-24 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-emerald-500">
+                        <button type="button" id="calendar-add-btn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition-colors">
+                            + Registar no Dia
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Secção Arquitetura & Materiais -->
         <section id="arquitetura" class="py-20 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 transition-colors duration-300">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -324,6 +396,7 @@
             <div class="flex space-x-6 text-sm">
                 <a href="#inicio" class="hover:text-white transition-colors">Início</a>
                 <a href="#simulador" class="hover:text-white transition-colors">Simulador</a>
+                <a href="#calendario" class="hover:text-white transition-colors">Calendário</a>
                 <a href="#arquitetura" class="hover:text-white transition-colors">Materiais</a>
             </div>
         </div>
@@ -357,7 +430,6 @@
             }
         }
 
-        // Carregar preferência guardada
         const savedTheme = localStorage.getItem('petfeed-theme');
         if (savedTheme === 'dark') {
             applyTheme(true);
@@ -464,8 +536,8 @@
 
         feederForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const name = document.getElementById('meal-name').value.trim();
-            const time = document.getElementById('meal-time').value;
+            const name = document.getElementById('meal-name').value.trim() || 'Refeição';
+            const time = document.getElementById('meal-time').value || '12:00';
             const grams = Number(gramsInput.value);
 
             schedules.push({
@@ -476,24 +548,149 @@
             });
 
             renderSchedules();
-            showToast(`Agendado: ${grams}g às ${time} (${name}).`);
+            systemStatusEl.textContent = `Agendado: ${name} (${grams}g às ${time})`;
+            showToast(`Refeição "${name}" agendada para as ${time}.`);
         });
+
+        // Calendário Mensal de Consumo
+        const CAL_STORAGE_KEY = 'petfeed-calendar-consumption-v1';
+        const hoje = new Date();
+        const anoAtual = hoje.getFullYear();
+        const mesAtualStr = String(hoje.getMonth() + 1).padStart(2, '0');
+
+        const dadosIniciaisCalendario = {
+            [`${anoAtual}-${mesAtualStr}-02`]: 55,
+            [`${anoAtual}-${mesAtualStr}-06`]: 65,
+            [`${anoAtual}-${mesAtualStr}-11`]: 45,
+            [`${anoAtual}-${mesAtualStr}-17`]: 70,
+            [`${anoAtual}-${mesAtualStr}-23`]: 60
+        };
+
+        const consumoMensal = JSON.parse(localStorage.getItem(CAL_STORAGE_KEY)) || dadosIniciaisCalendario;
+        let mesVisivel = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
+
+        function formatarDataISO(ano, mesIdx, dia) {
+            return `${ano}-${String(mesIdx + 1).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
+        }
+
+        const hojeISO = formatarDataISO(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+        let diaSelecionadoISO = hojeISO;
+
+        const calMonthLabel = document.getElementById('calendar-month-label');
+        const calGrid = document.getElementById('calendar-grid');
+        const monthTotalGramsEl = document.getElementById('month-total-grams');
+        const monthDaysAteEl = document.getElementById('month-days-ate');
+        const monthAvgGramsEl = document.getElementById('month-avg-grams');
+        const calDayDetailEl = document.getElementById('calendar-day-detail');
+
+        function atualizarDetalheDia(iso) {
+            const gramas = Number(consumoMensal[iso] || 0);
+            if (gramas > 0) {
+                calDayDetailEl.innerHTML = `Dia <strong>${iso}</strong>: o gato comeu <strong>${gramas} g</strong> de ração.`;
+            } else {
+                calDayDetailEl.innerHTML = `Dia <strong>${iso}</strong>: sem registo de consumo de ração.`;
+            }
+        }
+
+        function renderCalendar() {
+            const ano = mesVisivel.getFullYear();
+            const mes = mesVisivel.getMonth();
+
+            const nomeMes = mesVisivel.toLocaleDateString('pt-PT', { month: 'long', year: 'numeric' });
+            calMonthLabel.textContent = nomeMes.charAt(0).toUpperCase() + nomeMes.slice(1);
+            calGrid.innerHTML = '';
+
+            const primeiroDiaSemana = (new Date(ano, mes, 1).getDay() + 6) % 7;
+            const totalDiasMes = new Date(ano, mes + 1, 0).getDate();
+
+            let totalMes = 0;
+            let diasQueComeu = 0;
+
+            for (let i = 0; i < primeiroDiaSemana; i++) {
+                const vazio = document.createElement('div');
+                vazio.className = 'min-h-[76px] rounded-xl bg-transparent';
+                calGrid.appendChild(vazio);
+            }
+
+            for (let dia = 1; dia <= totalDiasMes; dia++) {
+                const iso = formatarDataISO(ano, mes, dia);
+                const gramas = Number(consumoMensal[iso] || 0);
+
+                if (gramas > 0) {
+                    totalMes += gramas;
+                    diasQueComeu++;
+                }
+
+                const comeuClasse = gramas > 0
+                    ? 'bg-emerald-500/10 border-emerald-500/40'
+                    : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700';
+
+                const selecionadoClasse = diaSelecionadoISO === iso
+                    ? 'ring-2 ring-emerald-500'
+                    : '';
+
+                const cell = document.createElement('button');
+                cell.type = 'button';
+                cell.className = `min-h-[76px] rounded-xl border p-2 text-left flex flex-col justify-between transition-all hover:border-emerald-500 ${comeuClasse} ${selecionadoClasse}`;
+
+                cell.innerHTML = `
+                    <span class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">${dia}</span>
+                    ${gramas > 0
+                        ? `<span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">${gramas} g</span>`
+                        : `<span class="text-[11px] text-slate-400 dark:text-slate-500">Sem registo</span>`
+                    }
+                `;
+
+                cell.addEventListener('click', () => {
+                    diaSelecionadoISO = iso;
+                    renderCalendar();
+                    atualizarDetalheDia(iso);
+                });
+
+                calGrid.appendChild(cell);
+            }
+
+            monthTotalGramsEl.textContent = `${totalMes} g`;
+            monthDaysAteEl.textContent = `${diasQueComeu} ${diasQueComeu === 1 ? 'dia' : 'dias'}`;
+            monthAvgGramsEl.textContent = diasQueComeu > 0 ? `${Math.round(totalMes / diasQueComeu)} g` : '0 g';
+            atualizarDetalheDia(diaSelecionadoISO);
+        }
+
+        function registarConsumoNoDia(iso, gramas) {
+            const qtd = Number(gramas);
+            if (!iso || isNaN(qtd) || qtd <= 0) return;
+
+            consumoMensal[iso] = Number(consumoMensal[iso] || 0) + qtd;
+            localStorage.setItem(CAL_STORAGE_KEY, JSON.stringify(consumoMensal));
+            diaSelecionadoISO = iso;
+            renderCalendar();
+        }
 
         dispenseNowBtn.addEventListener('click', () => {
             const grams = Number(gramsInput.value);
-            systemStatusEl.textContent = `A dispensar ${grams}g de ração na taça...`;
-            systemStatusEl.classList.remove('text-emerald-400');
-            systemStatusEl.classList.add('text-amber-400');
-            showToast(`Motor acionado! A libertar ${grams}g de ração.`);
+            systemStatusEl.textContent = `Ração libertada: ${grams}g agora!`;
+            registarConsumoNoDia(hojeISO, grams);
+            showToast(`Libertados ${grams}g e registados no calendário de hoje.`);
+        });
 
-            setTimeout(() => {
-                systemStatusEl.textContent = 'Dose libertada com sucesso — Em espera';
-                systemStatusEl.classList.remove('text-amber-400');
-                systemStatusEl.classList.add('text-emerald-400');
-            }, 3000);
+        document.getElementById('calendar-add-btn').addEventListener('click', () => {
+            const grams = Number(document.getElementById('calendar-manual-grams').value);
+            registarConsumoNoDia(diaSelecionadoISO || hojeISO, grams);
+            showToast(`Adicionados ${grams}g ao dia ${diaSelecionadoISO || hojeISO}.`);
+        });
+
+        document.getElementById('prev-month-btn').addEventListener('click', () => {
+            mesVisivel.setMonth(mesVisivel.getMonth() - 1);
+            renderCalendar();
+        });
+
+        document.getElementById('next-month-btn').addEventListener('click', () => {
+            mesVisivel.setMonth(mesVisivel.getMonth() + 1);
+            renderCalendar();
         });
 
         renderSchedules();
+        renderCalendar();
     </script>
 </body>
 </html>

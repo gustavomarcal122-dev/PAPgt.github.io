@@ -1,425 +1,887 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pote Inteligente - PAP</title>
-  <style>
-    :root {
-      --bg: #f4f6fb;
-      --card: #ffffff;
-      --primary: #ff7a2f;
-      --primary-soft: #fff0e6;
-      --text: #1e2430;
-      --muted: #667085;
-      --border: #e4e7ec;
-      --success: #16a34a;
-      --success-soft: #dcfce7;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      padding: 20px;
-    }
-
-    .app-container {
-      max-width: 900px;
-      margin: 0 auto;
-      display: grid;
-      gap: 20px;
-    }
-
-    .header {
-      background: var(--card);
-      padding: 20px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .header h1 {
-      font-size: 1.4rem;
-    }
-
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      background: var(--success-soft);
-      color: var(--success);
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
-    }
-
-    .stat-card {
-      background: var(--card);
-      padding: 16px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-    }
-
-    .stat-card span {
-      font-size: 0.8rem;
-      color: var(--muted);
-      display: block;
-      margin-bottom: 6px;
-    }
-
-    .stat-card strong {
-      font-size: 1.35rem;
-    }
-
-    .calendar-card {
-      background: var(--card);
-      padding: 20px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-    }
-
-    .calendar-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .calendar-top button {
-      border: 1px solid var(--border);
-      background: var(--card);
-      padding: 8px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .calendar-top button:hover {
-      background: var(--bg);
-    }
-
-    .weekdays, .days-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 8px;
-    }
-
-    .weekdays div {
-      text-align: center;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--muted);
-      padding-bottom: 6px;
-    }
-
-    .day-cell {
-      min-height: 76px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px;
-      background: #fff;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.12s ease, border-color 0.12s ease;
-    }
-
-    .day-cell:hover {
-      transform: translateY(-2px);
-      border-color: var(--primary);
-    }
-
-    .day-cell.empty {
-      background: transparent;
-      border-color: transparent;
-      cursor: default;
-    }
-
-    .day-cell.empty:hover {
-      transform: none;
-    }
-
-    .day-cell.ate {
-      background: var(--primary-soft);
-      border-color: #ffc8a8;
-    }
-
-    .day-cell.selected {
-      outline: 2px solid var(--primary);
-    }
-
-    .day-number {
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    .day-grams {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    .day-none {
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
-    .detail-box {
-      background: var(--card);
-      padding: 18px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-    }
-
-    .detail-box h2 {
-      font-size: 1.05rem;
-      margin-bottom: 8px;
-    }
-
-    .esp-config {
-      background: var(--card);
-      padding: 16px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .esp-config input {
-      flex: 1;
-      min-width: 220px;
-      padding: 8px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-
-    .esp-config button {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetFeed Auto — Projeto PAP | Dispensador Automático de Ração para Gatos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Fundo da secção principal com a imagem do protótipo e camada escura para leitura */
+        .hero-bg {
+            background-image: linear-gradient(to bottom, rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.86)), url('prototipo-pap.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+    </style>
 </head>
-<body>
-  <div class="app-container">
-    <div class="header">
-      <div>
-        <h1>🐾 Pote de Ração Inteligente</h1>
-        <p style="color: var(--muted); font-size: 0.9rem;">Histórico diário de consumo do gato</p>
-      </div>
-      <div class="status-badge" id="espStatus">● Modo Demo / ESP32 Pronto</div>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-emerald-600 selection:text-white flex flex-col min-h-screen transition-colors duration-300">
+
+    <!-- Cabeçalho Fixo -->
+    <header class="sticky top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logótipo do Projeto -->
+                <a href="#" class="flex items-center gap-2.5 font-bold text-xl text-slate-900 dark:text-white">
+                    <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                        </svg>
+                    </span>
+                    <span>PetFeed <span class="text-emerald-600 dark:text-emerald-400">Auto</span></span>
+                </a>
+
+                <!-- Navegação Desktop -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Início</a>
+                    <a href="#como-funciona" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Como Funciona</a>
+                    <a href="#simulador" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Simulador</a>
+                    <a href="#calendario" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Calendário</a>
+                    <a href="#arquitetura" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Arquitetura & Materiais</a>
+                    <a href="#sobre-pap" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Sobre a PAP</a>
+                </nav>
+
+                <!-- Ações no Canto Superior Direito (Botão Tema Claro/Noturno + CTA + Menu Mobile) -->
+                <div class="flex items-center gap-2.5">
+                    <button id="theme-toggle-btn" type="button" aria-label="Alternar entre modo claro e noturno" title="Alternar modo claro / noturno" class="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors shadow-sm">
+                        <!-- Ícone Sol (visível no modo noturno) -->
+                        <svg id="sun-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                        <!-- Ícone Lua (visível no modo claro) -->
+                        <svg id="moon-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                    </button>
+
+                    <a href="#simulador" class="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-emerald-600 rounded-lg hover:bg-emerald-700 transition-colors shadow-sm">
+                        Testar Demonstração
+                    </a>
+
+                    <!-- Botão Menu Mobile -->
+                    <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none" aria-label="Abrir menu">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-4 space-y-2">
+            <a href="#inicio" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-emerald-600 dark:hover:text-emerald-400">Início</a>
+            <a href="#como-funciona" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-emerald-600 dark:hover:text-emerald-400">Como Funciona</a>
+            <a href="#simulador" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-emerald-600 dark:hover:text-emerald-400">Simulador</a>
+            <a href="#calendario" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-emerald-600 dark:hover:text-emerald-400">Calendário</a>
+            <a href="#arquitetura" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-emerald-600 dark:hover:text-emerald-400">Arquitetura & Materiais</a>
+            <a href="#sobre-pap" class="block px-3 py-2 rounded-md text-base font-medium text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-slate-800">Sobre a PAP</a>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-grow">
+        <!-- Secção Hero com a Imagem como Fundo -->
+        <section id="inicio" class="hero-bg py-24 sm:py-36 px-4 sm:px-6 lg:px-8 text-center text-white">
+            <div class="max-w-4xl mx-auto">
+                <span class="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-semibold tracking-wider uppercase mb-6 backdrop-blur-sm">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Prova de Aptidão Profissional (PAP)
+                </span>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight drop-shadow-sm">
+                    Alimentação inteligente e rigorosa para o seu <span class="text-emerald-400">gato</span>
+                </h1>
+                <p class="mt-6 text-lg sm:text-xl text-slate-200 max-w-2xl mx-auto leading-relaxed">
+                    O <strong>PetFeed Auto</strong> é um dispensador automático de ração construído com estrutura em PVC, caixa organizada com cablagem oculta e eletrónica programável, libertando a dose exata nos horários escolhidos.
+                </p>
+                <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#simulador" class="px-7 py-3.5 text-base font-semibold text-white bg-emerald-600 rounded-xl hover:bg-emerald-500 transition-all shadow-lg">
+                        Experimentar Simulador Interativo
+                    </a>
+                    <a href="#arquitetura" class="px-7 py-3.5 text-base font-medium text-white bg-white/10 hover:bg-white/20 border border-white/30 rounded-xl backdrop-blur-sm transition-all">
+                        Ver Materiais e Eletrónica
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secção Como Funciona -->
+        <section id="como-funciona" class="py-20 bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800 transition-colors duration-300">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Como Funciona o Sistema</h2>
+                    <p class="mt-4 text-slate-600 dark:text-slate-400">Uma montagem limpa e acessível, com caixa fechada e fios escondidos, que combina estrutura em PVC com controlo eletrónico preciso.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Passo 1 -->
+                    <div class="p-7 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700 hover:border-emerald-200 dark:hover:border-emerald-500/40 transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-600/10 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-5 font-bold text-lg">
+                            1
+                        </div>
+                        <h3 class="text-xl font-semibold text-slate-900 dark:text-white mb-2">Agendamento de Horários</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            O utilizador define as horas exatas das refeições (ex: 08:00, 14:00 e 20:00). Um módulo relógio de tempo real (RTC) mantém a hora certa mesmo sem corrente.
+                        </p>
+                    </div>
+
+                    <!-- Passo 2 -->
+                    <div class="p-7 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700 hover:border-emerald-200 dark:hover:border-emerald-500/40 transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-600/10 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-5 font-bold text-lg">
+                            2
+                        </div>
+                        <h3 class="text-xl font-semibold text-slate-900 dark:text-white mb-2">Doseamento por Quantidade</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            Escolha a porção em gramas (ex: 30g a 100g). O motor aciona o mecanismo doseador no interior da tubagem durante o tempo calibrado para a quantidade escolhida.
+                        </p>
+                    </div>
+
+                    <!-- Passo 3 -->
+                    <div class="p-7 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700 hover:border-emerald-200 dark:hover:border-emerald-500/40 transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-600/10 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-5 font-bold text-lg">
+                            3
+                        </div>
+                        <h3 class="text-xl font-semibold text-slate-900 dark:text-white mb-2">Queda por Gravidade na Taça</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            A ração armazenada no reservatório superior desce pela tubagem de PVC diretamente para o comedouro, mantendo os grãos secos e protegidos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secção Simulador Interativo -->
+        <section id="simulador" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-slate-900 rounded-3xl p-8 sm:p-12 text-white shadow-xl border border-slate-800">
+                <div class="max-w-3xl mb-10">
+                    <span class="text-emerald-400 text-xs font-bold uppercase tracking-wider">Demonstração Prática</span>
+                    <h2 class="text-3xl font-bold mt-1">Simulador de Programação do Dispensador</h2>
+                    <p class="mt-3 text-slate-400 text-sm sm:text-base">
+                        Experimente configurar um horário e a quantidade de ração em gramas como faria no painel de controlo do projeto.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Painel de Configuração -->
+                    <form id="feeder-form" class="lg:col-span-5 bg-slate-800/80 p-6 rounded-2xl border border-slate-700 space-y-5">
+                        <div>
+                            <label for="meal-name" class="block text-sm font-medium text-slate-300 mb-1.5">Nome da Refeição</label>
+                            <input type="text" id="meal-name" value="Pequeno-Almoço" required class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                        </div>
+
+                        <div>
+                            <label for="meal-time" class="block text-sm font-medium text-slate-300 mb-1.5">Horário Programado</label>
+                            <input type="time" id="meal-time" value="08:30" required class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm mb-1.5">
+                                <label for="meal-grams" class="font-medium text-slate-300">Quantidade de Ração</label>
+                                <span id="grams-display" class="font-bold text-emerald-400">45 g</span>
+                            </div>
+                            <input type="range" id="meal-grams" min="10" max="150" step="5" value="45" class="w-full accent-emerald-500 cursor-pointer">
+                            <div class="flex justify-between text-xs text-slate-500 mt-1">
+                                <span>10g (Lanche)</span>
+                                <span>80g (Média)</span>
+                                <span>150g (Máx)</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                            <button type="submit" class="flex-1 py-3 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl transition-colors">
+                                + Agendar Horário
+                            </button>
+                            <button type="button" id="dispense-now-btn" class="py-3 px-4 bg-slate-700 hover:bg-slate-600 text-emerald-300 font-medium rounded-xl transition-colors border border-slate-600">
+                                Libertar Agora
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Estado do Pote & Lista de Horários -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <!-- Visor Digital Simulado -->
+                        <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div>
+                                <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Estado do Sistema</p>
+                                <p id="system-status" class="text-lg font-semibold text-emerald-400 mt-1">Em espera — Próxima dose programada</p>
+                            </div>
+                            <div class="text-right bg-slate-900 px-4 py-2.5 rounded-xl border border-slate-800">
+                                <p class="text-xs text-slate-400">Total Diário Programado</p>
+                                <p id="total-daily" class="text-2xl font-bold text-white">125 g</p>
+                            </div>
+                        </div>
+
+                        <!-- Tabela de Horários Ativos -->
+                        <div class="bg-slate-800/50 rounded-2xl border border-slate-700 overflow-hidden">
+                            <div class="px-6 py-4 border-b border-slate-700 flex justify-between items-center">
+                                <h3 class="font-semibold text-slate-200">Horários Programados no Pote</h3>
+                                <span class="text-xs text-slate-400">Ativo</span>
+                            </div>
+                            <ul id="schedule-list" class="divide-y divide-slate-700/70">
+                                <!-- Itens iniciais inseridos via JS -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secção Calendário de Consumo Mensal -->
+        <section id="calendario" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 sm:p-12 shadow-xl border border-slate-200 dark:border-slate-800 transition-colors duration-300">
+                <!-- Cabeçalho do Calendário -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
+                    <div>
+                        <div class="flex items-center gap-2.5 flex-wrap">
+                            <span class="text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider">Histórico Mensal &amp; Análise</span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                Pronto para ESP32
+                            </span>
+                        </div>
+                        <h2 class="text-3xl font-bold text-slate-900 dark:text-white mt-1.5">Calendário de Consumo do Gato</h2>
+                        <p class="mt-2 text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+                            Acompanhe os dias em que o gato comeu, o total consumido no mês e o cumprimento da meta diária.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button type="button" id="prev-month-btn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-emerald-500 font-semibold transition-colors">
+                            ◀ Anterior
+                        </button>
+                        <span id="calendar-month-label" class="min-w-[155px] text-center font-bold text-slate-900 dark:text-white">
+                            Mês Ano
+                        </span>
+                        <button type="button" id="next-month-btn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-emerald-500 font-semibold transition-colors">
+                            Seguinte ▶
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Alerta de Saúde / Consumo Anormal -->
+                <div id="consumption-alert" class="mb-6 p-4 rounded-2xl border flex items-start gap-3 transition-colors">
+                    <span id="consumption-alert-icon" class="text-lg leading-none mt-0.5">ℹ️</span>
+                    <div class="text-sm">
+                        <p id="consumption-alert-title" class="font-bold">Estado do Consumo</p>
+                        <p id="consumption-alert-desc" class="mt-0.5 opacity-90">A analisar registos do mês...</p>
+                    </div>
+                </div>
+
+                <!-- Cartões de Resumo & Meta -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Consumido no Mês</p>
+                        <p id="month-total-grams" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">0 g</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Dias em que Comeu</p>
+                        <p id="month-days-ate" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">0 dias</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Média por Dia Ativo</p>
+                        <p id="month-avg-grams" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">0 g</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                        <div class="flex items-center justify-between gap-2">
+                            <label for="daily-goal-input" class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Meta Diária (g)</label>
+                            <span id="month-goal-percent" class="text-xs font-bold text-emerald-600 dark:text-emerald-400">0%</span>
+                        </div>
+                        <div class="mt-1.5 flex items-center gap-2">
+                            <input type="number" id="daily-goal-input" min="10" max="500" step="5" value="60" class="w-24 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white font-bold text-base outline-none focus:ring-2 focus:ring-emerald-500">
+                            <span class="text-xs text-slate-500 dark:text-slate-400">g/dia</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barra de Progresso da Meta Mensal -->
+                <div class="mb-8 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+                    <div class="flex justify-between text-xs font-semibold text-slate-600 dark:text-slate-300 mb-2">
+                        <span>Progresso da Meta Mensal Estimada</span>
+                        <span id="month-goal-label">0 g / 1800 g</span>
+                    </div>
+                    <div class="w-full h-3 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                        <div id="month-goal-bar" class="h-full bg-emerald-600 transition-all duration-300 rounded-full" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Cabeçalho dos Dias da Semana -->
+                <div class="grid grid-cols-7 gap-2 text-center text-xs font-bold text-slate-500 dark:text-slate-400 pb-2">
+                    <div>Seg</div>
+                    <div>Ter</div>
+                    <div>Qua</div>
+                    <div>Qui</div>
+                    <div>Sex</div>
+                    <div>Sáb</div>
+                    <div>Dom</div>
+                </div>
+
+                <!-- Grelha dos Dias -->
+                <div id="calendar-grid" class="grid grid-cols-7 gap-2"></div>
+
+                <!-- Legenda -->
+                <div class="mt-4 flex flex-wrap items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-emerald-500/20 border border-emerald-500/50"></span>
+                        Dentro/acima da meta diária
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-amber-500/20 border border-amber-500/50"></span>
+                        Abaixo da meta diária
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700"></span>
+                        Sem registo
+                    </span>
+                </div>
+
+                <!-- Detalhe do Dia, Registo Manual e Ferramentas de Apresentação PAP -->
+                <div class="mt-6 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <p id="calendar-day-detail" class="text-sm text-slate-700 dark:text-slate-300">
+                        Clica num dia do calendário para ver quanto o gato comeu.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="number" id="calendar-manual-grams" min="5" max="300" step="5" value="25" class="w-20 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-emerald-500">
+                        <button type="button" id="calendar-add-btn" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition-colors">
+                            + Registar no Dia
+                        </button>
+                        <button type="button" id="simulate-week-btn" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 hover:border-emerald-500 text-slate-700 dark:text-slate-200 text-sm font-semibold transition-colors">
+                            Simular Semana
+                        </button>
+                        <button type="button" id="export-csv-btn" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 hover:border-emerald-500 text-slate-700 dark:text-slate-200 text-sm font-semibold transition-colors">
+                            Exportar CSV
+                        </button>
+                        <button type="button" id="reset-demo-btn" class="px-3.5 py-2 rounded-xl border border-rose-300 dark:border-rose-800/70 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 text-rose-700 dark:text-rose-300 text-sm font-semibold transition-colors">
+                            Repor Demo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secção Arquitetura & Materiais -->
+        <section id="arquitetura" class="py-20 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 transition-colors duration-300">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Arquitetura e Materiais do Projeto</h2>
+                    <p class="mt-4 text-slate-600 dark:text-slate-400">Construção limpa e de baixo custo com materiais comuns, caixa estruturada e fios escondidos no interior.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70">
+                        <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase">Controlador</span>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">ESP32 / Microcontrolador</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">Cérebro do sistema responsável por ler o relógio, gerir a programação, acionar o motor e enviar dados de consumo para o painel.</p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70">
+                        <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase">Atuador</span>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Servo Motor / Motor</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">Aciona o mecanismo doseador no interior da tubagem para libertar a quantidade definida em gramas.</p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70">
+                        <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase">Precisão Temporal</span>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Módulo RTC</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">Relógio de tempo real que mantém a hora exata mesmo em caso de falha de alimentação.</p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70">
+                        <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase">Acabamento & PVC</span>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Tubagem PVC & Caixa Fechada</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">Tubos de PVC, depósito de ração e caixa com fios escondidos e encaixes limpos, sem marcas de cola visíveis.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secção Sobre a PAP -->
+        <section id="sobre-pap" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-emerald-600 rounded-3xl p-8 sm:p-12 text-white flex flex-col lg:flex-row items-center justify-between gap-10 shadow-lg">
+                <div class="max-w-2xl">
+                    <span class="inline-block px-3 py-1 rounded-full bg-emerald-700 text-emerald-100 text-xs font-semibold uppercase mb-3">
+                        Contexto Escolar
+                    </span>
+                    <h2 class="text-3xl font-bold mb-4">Sobre esta Prova de Aptidão Profissional</h2>
+                    <p class="text-emerald-50 leading-relaxed mb-6">
+                        Este projeto foi concebido e desenvolvido no âmbito da Prova de Aptidão Profissional (PAP), aplicando conhecimentos de eletrónica, programação e automação para criar um protótipo funcional, bem acabado e económico.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-emerald-100">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-emerald-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                            Acabamento limpo com fios ocultos
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-emerald-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                            Autonomia para ausências e viagens
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-emerald-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                            Controlo rigoroso de porções (gramas)
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-emerald-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                            Materiais acessíveis e fáceis de manter
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-auto flex-shrink-0">
+                    <div class="bg-emerald-700/70 border border-emerald-400/30 rounded-2xl p-6 text-center min-w-[240px]">
+                        <p class="text-xs uppercase tracking-wider text-emerald-200 font-semibold">Ano Letivo</p>
+                        <p class="text-3xl font-bold mt-1">2026 / 2027</p>
+                        <p class="text-xs text-emerald-200 mt-2">Apresentação Final — PAP</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-slate-900 dark:bg-slate-950 text-slate-400 py-10 border-t border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2 text-white font-semibold">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                <span>PetFeed Auto — Projeto PAP</span>
+            </div>
+            <p class="text-sm text-center sm:text-left">&copy; 2026 Projeto PAP — Dispensador Automático de Ração para Gatos.</p>
+            <div class="flex space-x-6 text-sm">
+                <a href="#inicio" class="hover:text-white transition-colors">Início</a>
+                <a href="#simulador" class="hover:text-white transition-colors">Simulador</a>
+                <a href="#calendario" class="hover:text-white transition-colors">Calendário</a>
+                <a href="#arquitetura" class="hover:text-white transition-colors">Materiais</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notificação Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 border border-slate-700 text-white px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 z-50">
+        <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        </svg>
+        <span id="toast-message" class="text-sm font-medium">Ação concluída!</span>
     </div>
 
-    <div class="stats-grid">
-      <div class="stat-card">
-        <span>Total consumido no mês</span>
-        <strong id="monthTotal">0 g</strong>
-      </div>
-      <div class="stat-card">
-        <span>Dias em que comeu</span>
-        <strong id="daysAte">0 dias</strong>
-      </div>
-      <div class="stat-card">
-        <span>Média diária (dias ativos)</span>
-        <strong id="dailyAvg">0 g</strong>
-      </div>
-    </div>
+    <!-- Scripts Interativos -->
+    <script>
+        // Alternar Modo Claro / Noturno
+        const themeToggleBtn = document.getElementById('theme-toggle-btn');
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+        const htmlEl = document.documentElement;
 
-    <div class="calendar-card">
-      <div class="calendar-top">
-        <button id="prevMonth">◀ Anterior</button>
-        <h2 id="monthTitle">Mês Ano</h2>
-        <button id="nextMonth">Seguinte ▶</button>
-      </div>
-
-      <div class="weekdays">
-        <div>Seg</div>
-        <div>Ter</div>
-        <div>Qua</div>
-        <div>Qui</div>
-        <div>Sex</div>
-        <div>Sáb</div>
-        <div>Dom</div>
-      </div>
-      <div class="days-grid" id="daysGrid"></div>
-    </div>
-
-    <div class="detail-box" id="dayDetail">
-      <h2>Detalhes do dia</h2>
-      <p style="color: var(--muted);">Clica num dia do calendário para ver quanto o gato comeu.</p>
-    </div>
-
-    <div class="esp-config">
-      <input type="text" id="espUrl" placeholder="Ex.: http://192.168.1.50/consumo" />
-      <button id="syncEspBtn">Sincronizar com ESP32</button>
-    </div>
-  </div>
-
-  <script>
-    // Estrutura esperada do ESP32 (ou API):
-    // { "2026-11-01": 65, "2026-11-02": 58, "2026-11-04": 70 }
-    let consumoPorDia = JSON.parse(localStorage.getItem("consumoGato")) || {
-      "2026-11-01": 65,
-      "2026-11-02": 52,
-      "2026-11-03": 68,
-      "2026-11-05": 60,
-      "2026-11-06": 45
-    };
-
-    let dataAtual = new Date();
-    let diaSelecionado = null;
-
-    const monthTitle = document.getElementById("monthTitle");
-    const daysGrid = document.getElementById("daysGrid");
-    const monthTotalEl = document.getElementById("monthTotal");
-    const daysAteEl = document.getElementById("daysAte");
-    const dailyAvgEl = document.getElementById("dailyAvg");
-    const dayDetailEl = document.getElementById("dayDetail");
-    const espStatusEl = document.getElementById("espStatus");
-
-    function formatKey(year, monthIndex, day) {
-      const m = String(monthIndex + 1).padStart(2, "0");
-      const d = String(day).padStart(2, "0");
-      return `${year}-${m}-${d}`;
-    }
-
-    function renderCalendar() {
-      const year = dataAtual.getFullYear();
-      const month = dataAtual.getMonth();
-
-      const nomeMes = dataAtual.toLocaleDateString("pt-PT", { month: "long", year: "numeric" });
-      monthTitle.textContent = nomeMes.charAt(0).toUpperCase() + nomeMes.slice(1);
-
-      daysGrid.innerHTML = "";
-
-      const primeiroDiaSemana = (new Date(year, month, 1).getDay() + 6) % 7; // Segunda = 0
-      const totalDiasMes = new Date(year, month + 1, 0).getDate();
-
-      let totalMes = 0;
-      let diasQueComeu = 0;
-
-      for (let i = 0; i < primeiroDiaSemana; i++) {
-        const vazio = document.createElement("div");
-        vazio.className = "day-cell empty";
-        daysGrid.appendChild(vazio);
-      }
-
-      for (let dia = 1; dia <= totalDiasMes; dia++) {
-        const key = formatKey(year, month, dia);
-        const gramas = Number(consumoPorDia[key] || 0);
-
-        if (gramas > 0) {
-          totalMes += gramas;
-          diasQueComeu++;
+        function applyTheme(isDark) {
+            if (isDark) {
+                htmlEl.classList.add('dark');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            } else {
+                htmlEl.classList.remove('dark');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            }
         }
 
-        const cell = document.createElement("div");
-        cell.className = "day-cell";
-        if (gramas > 0) cell.classList.add("ate");
-        if (diaSelecionado === key) cell.classList.add("selected");
+        const savedTheme = localStorage.getItem('petfeed-theme');
+        if (savedTheme === 'dark') {
+            applyTheme(true);
+        } else {
+            applyTheme(false);
+        }
 
-        cell.innerHTML = `
-          <div class="day-number">${dia}</div>
-          ${
-            gramas > 0
-              ? `<div class="day-grams">${gramas} g</div>`
-              : `<div class="day-none">Sem registo</div>`
-          }
-        `;
-
-        cell.addEventListener("click", () => {
-          diaSelecionado = key;
-          renderCalendar();
-          mostrarDetalheDia(key, gramas);
+        themeToggleBtn.addEventListener('click', () => {
+            const isCurrentlyDark = htmlEl.classList.contains('dark');
+            const nextIsDark = !isCurrentlyDark;
+            applyTheme(nextIsDark);
+            localStorage.setItem('petfeed-theme', nextIsDark ? 'dark' : 'light');
+            showToast(nextIsDark ? 'Modo noturno ativado.' : 'Modo claro ativado.');
         });
 
-        daysGrid.appendChild(cell);
-      }
+        // Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
 
-      monthTotalEl.textContent = `${totalMes} g`;
-      daysAteEl.textContent = `${diasQueComeu} ${diasQueComeu === 1 ? "dia" : "dias"}`;
-      dailyAvgEl.textContent = diasQueComeu > 0 ? `${Math.round(totalMes / diasQueComeu)} g` : "0 g";
-    }
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
 
-    function mostrarDetalheDia(key, gramas) {
-      if (gramas > 0) {
-        dayDetailEl.innerHTML = `
-          <h2>Dia ${key}</h2>
-          <p>O gato comeu <strong>${gramas} g</strong> de ração neste dia.</p>
-        `;
-      } else {
-        dayDetailEl.innerHTML = `
-          <h2>Dia ${key}</h2>
-          <p style="color: var(--muted);">Não há registo de consumo de ração neste dia.</p>
-        `;
-      }
-    }
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
 
-    // Buscar dados JSON do ESP32 (ex.: endpoint /consumo)
-    async function sincronizarESP32() {
-      const url = document.getElementById("espUrl").value.trim();
-      if (!url) {
-        alert("Insere o URL do ESP32 (ex.: http://192.168.1.50/consumo)");
-        return;
-      }
+        // Notificação Toast
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+        let toastTimeout;
 
-      try {
-        espStatusEl.textContent = "A sincronizar...";
-        const resposta = await fetch(url, { cache: "no-store" });
-        if (!resposta.ok) throw new Error("Falha na resposta do ESP32");
+        function showToast(msg) {
+            toastMessage.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3500);
+        }
 
-        const dados = await resposta.json();
-        // Espera um objeto { "YYYY-MM-DD": gramas }
-        consumoPorDia = { ...consumoPorDia, ...dados };
-        localStorage.setItem("consumoGato", JSON.stringify(consumoPorDia));
+        // Simulador do Dispensador
+        const gramsInput = document.getElementById('meal-grams');
+        const gramsDisplay = document.getElementById('grams-display');
+        const feederForm = document.getElementById('feeder-form');
+        const scheduleList = document.getElementById('schedule-list');
+        const totalDailyEl = document.getElementById('total-daily');
+        const systemStatusEl = document.getElementById('system-status');
+        const dispenseNowBtn = document.getElementById('dispense-now-btn');
 
-        espStatusEl.textContent = "● ESP32 Ligado";
+        let schedules = [
+            { id: 1, name: 'Manhã', time: '08:00', grams: 40 },
+            { id: 2, name: 'Tarde', time: '14:30', grams: 40 },
+            { id: 3, name: 'Noite', time: '20:30', grams: 45 }
+        ];
+
+        gramsInput.addEventListener('input', (e) => {
+            gramsDisplay.textContent = `${e.target.value} g`;
+        });
+
+        function renderSchedules() {
+            schedules.sort((a, b) => a.time.localeCompare(b.time));
+            scheduleList.innerHTML = '';
+
+            let totalGrams = 0;
+
+            if (schedules.length === 0) {
+                scheduleList.innerHTML = '<li class="px-6 py-6 text-center text-sm text-slate-400">Nenhum horário programado. Adicione um horário ao lado.</li>';
+            } else {
+                schedules.forEach(item => {
+                    totalGrams += Number(item.grams);
+                    const li = document.createElement('li');
+                    li.className = 'px-6 py-4 flex items-center justify-between hover:bg-slate-800/80 transition-colors';
+                    li.innerHTML = `
+                        <div class="flex items-center gap-4">
+                            <span class="px-3 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono font-bold text-base">
+                                ${item.time}
+                            </span>
+                            <div>
+                                <p class="font-medium text-white text-sm">${item.name}</p>
+                                <p class="text-xs text-slate-400">Porção programada: <strong class="text-slate-200">${item.grams}g</strong></p>
+                            </div>
+                        </div>
+                        <button onclick="removeSchedule(${item.id})" class="text-slate-400 hover:text-rose-400 p-1.5 rounded-lg transition-colors" title="Remover horário">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                        </button>
+                    `;
+                    scheduleList.appendChild(li);
+                });
+            }
+
+            totalDailyEl.textContent = `${totalGrams} g`;
+        }
+
+        window.removeSchedule = function(id) {
+            schedules = schedules.filter(s => s.id !== id);
+            renderSchedules();
+            showToast('Horário removido da programação.');
+        };
+
+        feederForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('meal-name').value.trim() || 'Refeição';
+            const time = document.getElementById('meal-time').value || '12:00';
+            const grams = Number(gramsInput.value);
+
+            schedules.push({
+                id: Date.now(),
+                name,
+                time,
+                grams
+            });
+
+            renderSchedules();
+            systemStatusEl.textContent = `Agendado: ${name} (${grams}g às ${time})`;
+            showToast(`Refeição "${name}" agendada para as ${time}.`);
+        });
+
+        // --- CALENDÁRIO MENSAL + MELHORIAS PAP ---
+        const CAL_STORAGE_KEY = 'petfeed-calendar-consumption-v2';
+        const GOAL_STORAGE_KEY = 'petfeed-daily-goal-v1';
+
+        const hoje = new Date();
+        const anoAtual = hoje.getFullYear();
+        const mesAtualStr = String(hoje.getMonth() + 1).padStart(2, '0');
+
+        function criarDadosDemo() {
+            return {
+                [`${anoAtual}-${mesAtualStr}-02`]: 65,
+                [`${anoAtual}-${mesAtualStr}-05`]: 60,
+                [`${anoAtual}-${mesAtualStr}-09`]: 35,
+                [`${anoAtual}-${mesAtualStr}-14`]: 70,
+                [`${anoAtual}-${mesAtualStr}-19`]: 60
+            };
+        }
+
+        let consumoMensal = JSON.parse(localStorage.getItem(CAL_STORAGE_KEY)) || criarDadosDemo();
+        let metaDiaria = Number(localStorage.getItem(GOAL_STORAGE_KEY)) || 60;
+        let mesVisivel = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
+
+        function formatarDataISO(ano, mesIdx, dia) {
+            return `${ano}-${String(mesIdx + 1).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
+        }
+
+        const hojeISO = formatarDataISO(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+        let diaSelecionadoISO = hojeISO;
+
+        const calMonthLabel = document.getElementById('calendar-month-label');
+        const calGrid = document.getElementById('calendar-grid');
+        const monthTotalGramsEl = document.getElementById('month-total-grams');
+        const monthDaysAteEl = document.getElementById('month-days-ate');
+        const monthAvgGramsEl = document.getElementById('month-avg-grams');
+        const calDayDetailEl = document.getElementById('calendar-day-detail');
+
+        const dailyGoalInput = document.getElementById('daily-goal-input');
+        const monthGoalPercentEl = document.getElementById('month-goal-percent');
+        const monthGoalLabelEl = document.getElementById('month-goal-label');
+        const monthGoalBarEl = document.getElementById('month-goal-bar');
+
+        const alertBoxEl = document.getElementById('consumption-alert');
+        const alertIconEl = document.getElementById('consumption-alert-icon');
+        const alertTitleEl = document.getElementById('consumption-alert-title');
+        const alertDescEl = document.getElementById('consumption-alert-desc');
+
+        dailyGoalInput.value = metaDiaria;
+
+        function atualizarDetalheDia(iso) {
+            const gramas = Number(consumoMensal[iso] || 0);
+            if (gramas > 0) {
+                const diff = gramas - metaDiaria;
+                const estadoMeta = diff >= 0
+                    ? `<span class="text-emerald-600 dark:text-emerald-400 font-semibold">(meta diária atingida: +${diff} g)</span>`
+                    : `<span class="text-amber-600 dark:text-amber-400 font-semibold">(faltam ${Math.abs(diff)} g para a meta de ${metaDiaria} g)</span>`;
+                calDayDetailEl.innerHTML = `Dia <strong>${iso}</strong>: o gato comeu <strong>${gramas} g</strong> de ração ${estadoMeta}.`;
+            } else {
+                calDayDetailEl.innerHTML = `Dia <strong>${iso}</strong>: sem registo de consumo de ração (meta diária: <strong>${metaDiaria} g</strong>).`;
+            }
+        }
+
+        function atualizarAlertaConsumo(totalMes, diasQueComeu) {
+            const gramasHoje = Number(consumoMensal[hojeISO] || 0);
+            const mediaAtiva = diasQueComeu > 0 ? Math.round(totalMes / diasQueComeu) : 0;
+
+            if (diasQueComeu === 0) {
+                alertBoxEl.className = 'mb-6 p-4 rounded-2xl border border-amber-300 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-950/30 text-amber-900 dark:text-amber-200 flex items-start gap-3';
+                alertIconEl.textContent = '⚠️';
+                alertTitleEl.textContent = 'Alerta: Sem registos de alimentação neste mês';
+                alertDescEl.textContent = 'Ainda não existem refeições registadas neste mês. Use o simulador ou aguarde dados do ESP32.';
+            } else if (gramasHoje === 0) {
+                alertBoxEl.className = 'mb-6 p-4 rounded-2xl border border-amber-300 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-950/30 text-amber-900 dark:text-amber-200 flex items-start gap-3';
+                alertIconEl.textContent = '🔔';
+                alertTitleEl.textContent = `Atenção: Ainda sem consumo registado hoje (${hojeISO})`;
+                alertDescEl.textContent = `A média nos dias ativos deste mês é de ${mediaAtiva} g/dia. Verifique se o dispensador libertou a dose de hoje.`;
+            } else if (gramasHoje < metaDiaria * 0.6) {
+                alertBoxEl.className = 'mb-6 p-4 rounded-2xl border border-amber-300 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-950/30 text-amber-900 dark:text-amber-200 flex items-start gap-3';
+                alertIconEl.textContent = '📉';
+                alertTitleEl.textContent = `Consumo de hoje abaixo do habitual (${gramasHoje} g de ${metaDiaria} g)`;
+                alertDescEl.textContent = 'O consumo diário está bastante abaixo da meta definida. Acompanhe as próximas refeições do gato.';
+            } else {
+                alertBoxEl.className = 'mb-6 p-4 rounded-2xl border border-emerald-300 dark:border-emerald-700/60 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200 flex items-start gap-3';
+                alertIconEl.textContent = '✅';
+                alertTitleEl.textContent = `Consumo regular (${gramasHoje} g registados hoje)`;
+                alertDescEl.textContent = `O gato já comeu em ${diasQueComeu} ${diasQueComeu === 1 ? 'dia' : 'dias'} este mês, com média de ${mediaAtiva} g por dia ativo.`;
+            }
+        }
+
+        function renderCalendar() {
+            const ano = mesVisivel.getFullYear();
+            const mes = mesVisivel.getMonth();
+
+            const nomeMes = mesVisivel.toLocaleDateString('pt-PT', { month: 'long', year: 'numeric' });
+            calMonthLabel.textContent = nomeMes.charAt(0).toUpperCase() + nomeMes.slice(1);
+            calGrid.innerHTML = '';
+
+            const primeiroDiaSemana = (new Date(ano, mes, 1).getDay() + 6) % 7;
+            const totalDiasMes = new Date(ano, mes + 1, 0).getDate();
+
+            let totalMes = 0;
+            let diasQueComeu = 0;
+
+            for (let i = 0; i < primeiroDiaSemana; i++) {
+                const vazio = document.createElement('div');
+                vazio.className = 'min-h-[78px] rounded-xl bg-transparent';
+                calGrid.appendChild(vazio);
+            }
+
+            for (let dia = 1; dia <= totalDiasMes; dia++) {
+                const iso = formatarDataISO(ano, mes, dia);
+                const gramas = Number(consumoMensal[iso] || 0);
+
+                if (gramas > 0) {
+                    totalMes += gramas;
+                    diasQueComeu++;
+                }
+
+                let estadoClasse = 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700';
+                let textoGramasClasse = 'text-slate-400 dark:text-slate-500';
+
+                if (gramas >= metaDiaria) {
+                    estadoClasse = 'bg-emerald-500/12 border-emerald-500/45';
+                    textoGramasClasse = 'text-emerald-600 dark:text-emerald-400';
+                } else if (gramas > 0) {
+                    estadoClasse = 'bg-amber-500/12 border-amber-500/45';
+                    textoGramasClasse = 'text-amber-600 dark:text-amber-400';
+                }
+
+                const selecionadoClasse = diaSelecionadoISO === iso ? 'ring-2 ring-emerald-500' : '';
+
+                const cell = document.createElement('button');
+                cell.type = 'button';
+                cell.className = `min-h-[78px] rounded-xl border p-2 text-left flex flex-col justify-between transition-all hover:border-emerald-500 ${estadoClasse} ${selecionadoClasse}`;
+
+                cell.innerHTML = `
+                    <div class="flex items-center justify-between w-full">
+                        <span class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">${dia}</span>
+                        ${iso === hojeISO ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-600 text-white">Hoje</span>' : ''}
+                    </div>
+                    ${gramas > 0
+                        ? `<span class="text-xs font-extrabold ${textoGramasClasse}">${gramas} g</span>`
+                        : `<span class="text-[11px] ${textoGramasClasse}">Sem registo</span>`
+                    }
+                `;
+
+                cell.addEventListener('click', () => {
+                    diaSelecionadoISO = iso;
+                    renderCalendar();
+                    atualizarDetalheDia(iso);
+                });
+
+                calGrid.appendChild(cell);
+            }
+
+            monthTotalGramsEl.textContent = `${totalMes} g`;
+            monthDaysAteEl.textContent = `${diasQueComeu} ${diasQueComeu === 1 ? 'dia' : 'dias'}`;
+            monthAvgGramsEl.textContent = diasQueComeu > 0 ? `${Math.round(totalMes / diasQueComeu)} g` : '0 g';
+
+            const metaMensal = metaDiaria * totalDiasMes;
+            const percentagem = metaMensal > 0 ? Math.min(100, Math.round((totalMes / metaMensal) * 100)) : 0;
+            monthGoalPercentEl.textContent = `${percentagem}%`;
+            monthGoalLabelEl.textContent = `${totalMes} g / ${metaMensal} g`;
+            monthGoalBarEl.style.width = `${percentagem}%`;
+
+            atualizarAlertaConsumo(totalMes, diasQueComeu);
+            atualizarDetalheDia(diaSelecionadoISO);
+        }
+
+        // Função preparada para receber dados reais do ESP32 no futuro
+        window.receberConsumoESP32 = function(dataISO, gramas) {
+            const qtd = Number(gramas);
+            if (!dataISO || isNaN(qtd) || qtd <= 0) return;
+
+            consumoMensal[dataISO] = Number(consumoMensal[dataISO] || 0) + qtd;
+            localStorage.setItem(CAL_STORAGE_KEY, JSON.stringify(consumoMensal));
+            diaSelecionadoISO = dataISO;
+            renderCalendar();
+        };
+
+        // Botão "Libertar Agora" do simulador
+        dispenseNowBtn.addEventListener('click', () => {
+            const grams = Number(gramsInput.value);
+            systemStatusEl.textContent = `Ração libertada: ${grams}g agora!`;
+            window.receberConsumoESP32(hojeISO, grams);
+            showToast(`Libertados ${grams}g e registados no calendário de hoje.`);
+        });
+
+        // Registo manual no dia selecionado
+        document.getElementById('calendar-add-btn').addEventListener('click', () => {
+            const grams = Number(document.getElementById('calendar-manual-grams').value);
+            window.receberConsumoESP32(diaSelecionadoISO || hojeISO, grams);
+            showToast(`Adicionados ${grams}g ao dia ${diaSelecionadoISO || hojeISO}.`);
+        });
+
+        // Alterar meta diária
+        dailyGoalInput.addEventListener('change', () => {
+            const novaMeta = Math.max(10, Number(dailyGoalInput.value) || 60);
+            metaDiaria = novaMeta;
+            dailyGoalInput.value = novaMeta;
+            localStorage.setItem(GOAL_STORAGE_KEY, String(metaDiaria));
+            renderCalendar();
+            showToast(`Meta diária atualizada para ${metaDiaria} g.`);
+        });
+
+        // Simular uma semana de testes (útil para apresentação da PAP)
+        document.getElementById('simulate-week-btn').addEventListener('click', () => {
+            const ano = mesVisivel.getFullYear();
+            const mes = mesVisivel.getMonth();
+            const totalDias = new Date(ano, mes + 1, 0).getDate();
+            const dosesExemplo = [60, 65, 55, 70, 60, 45, 65];
+
+            for (let i = 0; i < 7; i++) {
+                const dia = Math.min(totalDias, 1 + i * 4);
+                const iso = formatarDataISO(ano, mes, dia);
+                consumoMensal[iso] = dosesExemplo[i];
+            }
+
+            localStorage.setItem(CAL_STORAGE_KEY, JSON.stringify(consumoMensal));
+            renderCalendar();
+            showToast('Semana de demonstração preenchida no calendário.');
+        });
+
+        // Exportar registos do mês para CSV (Excel / Relatório)
+        document.getElementById('export-csv-btn').addEventListener('click', () => {
+            const ano = mesVisivel.getFullYear();
+            const mes = mesVisivel.getMonth();
+            const totalDias = new Date(ano, mes + 1, 0).getDate();
+
+            let linhas = ['Data;Quantidade_g;Meta_Diaria_g;Estado'];
+            for (let d = 1; d <= totalDias; d++) {
+                const iso = formatarDataISO(ano, mes, d);
+                const g = Number(consumoMensal[iso] || 0);
+                const estado = g === 0 ? 'Sem registo' : (g >= metaDiaria ? 'Meta atingida' : 'Abaixo da meta');
+                linhas.push(`${iso};${g};${metaDiaria};${estado}`);
+            }
+
+            const blob = new Blob([linhas.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `petfeed-consumo-${ano}-${String(mes + 1).padStart(2, '0')}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Ficheiro CSV exportado com sucesso.');
+        });
+
+        // Repor dados de demonstração antes de apresentar ao júri
+        document.getElementById('reset-demo-btn').addEventListener('click', () => {
+            consumoMensal = criarDadosDemo();
+            localStorage.setItem(CAL_STORAGE_KEY, JSON.stringify(consumoMensal));
+            diaSelecionadoISO = hojeISO;
+            renderCalendar();
+            showToast('Dados de demonstração repostos.');
+        });
+
+        document.getElementById('prev-month-btn').addEventListener('click', () => {
+            mesVisivel.setMonth(mesVisivel.getMonth() - 1);
+            renderCalendar();
+        });
+
+        document.getElementById('next-month-btn').addEventListener('click', () => {
+            mesVisivel.setMonth(mesVisivel.getMonth() + 1);
+            renderCalendar();
+        });
+
+        renderSchedules();
         renderCalendar();
-      } catch (err) {
-        console.error(err);
-        espStatusEl.textContent = "● Erro ao ligar ao ESP32";
-        alert("Não foi possível obter dados do ESP32. Verifica o IP e o CORS.");
-      }
-    }
-
-    document.getElementById("prevMonth").addEventListener("click", () => {
-      dataAtual.setMonth(dataAtual.getMonth() - 1);
-      renderCalendar();
-    });
-
-    document.getElementById("nextMonth").addEventListener("click", () => {
-      dataAtual.setMonth(dataAtual.getMonth() + 1);
-      renderCalendar();
-    });
-
-    document.getElementById("syncEspBtn").addEventListener("click", sincronizarESP32);
-
-    renderCalendar();
-  </script>
+    </script>
 </body>
 </html>

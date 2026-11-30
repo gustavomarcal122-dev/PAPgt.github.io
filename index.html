@@ -3,261 +3,646 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pote Inteligente - PAP</title>
+  <title>PetFeed Auto — Projeto PAP</title>
   <style>
     :root {
-      --bg: #f4f6fb;
-      --card: #ffffff;
-      --primary: #ff7a2f;
-      --primary-soft: #fff0e6;
-      --text: #1e2430;
-      --muted: #667085;
-      --border: #e4e7ec;
-      --success: #16a34a;
-      --success-soft: #dcfce7;
+      --bg-page: #060b14;
+      --bg-surface: #0e1626;
+      --bg-panel: #131d31;
+      --bg-input: #0a101d;
+      --border: #1e293b;
+      --border-soft: #26344d;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --green-hover: #059669;
+      --green-text: #34d399;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --green-border: rgba(16, 185, 129, 0.35);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      background: var(--bg);
+      background: var(--bg-page);
       color: var(--text);
-      padding: 20px;
+      line-height: 1.5;
     }
 
-    .app-container {
-      max-width: 900px;
+    /* TOPBAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(6, 11, 20, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
       margin: 0 auto;
-      display: grid;
-      gap: 20px;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
-    .header {
-      background: var(--card);
-      padding: 20px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
+    .logo {
       display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .logo-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 22px;
       flex-wrap: wrap;
+    }
+
+    .nav-menu a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-menu a:hover {
+      color: var(--text);
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #03150e;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-green:hover {
+      background: var(--green-hover);
+      color: #ffffff;
+    }
+
+    .btn-dark {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #2d3b52;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-dark:hover {
+      background: #27354c;
+      border-color: var(--green);
+      color: var(--text);
+    }
+
+    /* WRAPPER */
+    .page-wrapper {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+      display: grid;
+      gap: 32px;
+    }
+
+    .card-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+    }
+
+    .kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    h1, h2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 24px;
+    }
+
+    /* SIMULADOR */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .sim-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 7px;
+    }
+
+    .field input[type="text"],
+    .field input[type="time"],
+    .field input[type="number"] {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: var(--green);
+    }
+
+    .slider-top {
+      display: flex;
       justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .slider-val {
+      color: var(--green-text);
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+
+    .slider-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .form-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .right-stack {
+      display: grid;
+      gap: 16px;
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .mini-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .status-active {
+      color: var(--green-text);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .daily-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      text-align: right;
+    }
+
+    .daily-box span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .daily-box strong {
+      font-size: 1.3rem;
+      color: var(--text);
+    }
+
+    .list-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .list-head h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .list-head span {
+      font-size: 0.76rem;
+      color: var(--green-text);
+      font-weight: 600;
+    }
+
+    .meal-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .meal-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .meal-left {
+      display: flex;
       align-items: center;
       gap: 12px;
     }
 
-    .header h1 {
-      font-size: 1.4rem;
+    .hora-tag {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: var(--green-text);
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 0.82rem;
+      font-weight: 800;
     }
 
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      background: var(--success-soft);
-      color: var(--success);
+    .meal-name {
+      font-size: 0.9rem;
+      font-weight: 700;
     }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
-    }
-
-    .stat-card {
-      background: var(--card);
-      padding: 16px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-    }
-
-    .stat-card span {
-      font-size: 0.8rem;
+    .meal-portion {
+      font-size: 0.78rem;
       color: var(--muted);
-      display: block;
-      margin-bottom: 6px;
     }
 
-    .stat-card strong {
-      font-size: 1.35rem;
+    .meal-portion strong {
+      color: var(--text);
     }
 
-    .calendar-card {
-      background: var(--card);
-      padding: 20px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
+    .btn-trash {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 6px;
+      font-size: 0.95rem;
     }
 
-    .calendar-top {
+    .btn-trash:hover {
+      color: #f87171;
+      background: rgba(248, 113, 113, 0.12);
+    }
+
+    /* CALENDÁRIO */
+    .cal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
     }
 
-    .calendar-top button {
+    .month-switcher {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .month-switcher strong {
+      min-width: 150px;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .summary-card {
+      background: var(--bg-panel);
       border: 1px solid var(--border);
-      background: var(--card);
-      padding: 8px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: 600;
+      border-radius: 12px;
+      padding: 14px 16px;
     }
 
-    .calendar-top button:hover {
-      background: var(--bg);
+    .summary-card span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
     }
 
-    .weekdays, .days-grid {
+    .summary-card strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 1.3rem;
+      color: var(--text);
+    }
+
+    .week-row,
+    .days-matrix {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 8px;
     }
 
-    .weekdays div {
+    .week-row div {
       text-align: center;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--muted);
       padding-bottom: 6px;
     }
 
-    .day-cell {
-      min-height: 76px;
+    .day-box {
+      min-height: 74px;
+      background: var(--bg-panel);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 8px;
-      background: #fff;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.12s ease, border-color 0.12s ease;
+      transition: border-color 0.15s ease, transform 0.12s ease;
     }
 
-    .day-cell:hover {
+    .day-box:hover {
+      border-color: var(--green);
       transform: translateY(-2px);
-      border-color: var(--primary);
     }
 
-    .day-cell.empty {
+    .day-box.blank {
       background: transparent;
       border-color: transparent;
       cursor: default;
     }
 
-    .day-cell.empty:hover {
+    .day-box.blank:hover {
       transform: none;
     }
 
-    .day-cell.ate {
-      background: var(--primary-soft);
-      border-color: #ffc8a8;
+    .day-box.fed {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: var(--green-border);
     }
 
-    .day-cell.selected {
-      outline: 2px solid var(--primary);
+    .day-box.picked {
+      outline: 2px solid var(--green);
     }
 
-    .day-number {
-      font-size: 0.85rem;
+    .num-label {
+      font-size: 0.84rem;
       font-weight: 700;
     }
 
-    .day-grams {
+    .grams-label {
       font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--primary);
+      font-weight: 800;
+      color: var(--green-text);
     }
 
-    .day-none {
+    .empty-label {
       font-size: 0.72rem;
-      color: var(--muted);
+      color: #64748b;
     }
 
-    .detail-box {
-      background: var(--card);
-      padding: 18px;
-      border-radius: 16px;
+    .cal-bottom {
+      margin-top: 16px;
+      background: var(--bg-panel);
       border: 1px solid var(--border);
-    }
-
-    .detail-box h2 {
-      font-size: 1.05rem;
-      margin-bottom: 8px;
-    }
-
-    .esp-config {
-      background: var(--card);
-      padding: 16px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+      justify-content: space-between;
       align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: #cbd5e1;
     }
 
-    .esp-config input {
-      flex: 1;
-      min-width: 220px;
-      padding: 8px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+    .log-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .esp-config button {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-weight: 600;
-      cursor: pointer;
+    .log-controls input {
+      width: 85px;
     }
   </style>
 </head>
 <body>
-  <div class="app-container">
-    <div class="header">
-      <div>
-        <h1>🐾 Pote de Ração Inteligente</h1>
-        <p style="color: var(--muted); font-size: 0.9rem;">Histórico diário de consumo do gato</p>
-      </div>
-      <div class="status-badge" id="espStatus">● Modo Demo / ESP32 Pronto</div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#simulador" class="logo">
+        <span class="logo-badge">🐾</span>
+        <span>PetFeed Auto</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="#simulador">Simulador</a>
+        <a href="#calendario">Calendário</a>
+        <a href="#simulador" class="btn-green">Testar Demonstração</a>
+      </nav>
     </div>
+  </header>
 
-    <div class="stats-grid">
-      <div class="stat-card">
-        <span>Total consumido no mês</span>
-        <strong id="monthTotal">0 g</strong>
-      </div>
-      <div class="stat-card">
-        <span>Dias em que comeu</span>
-        <strong id="daysAte">0 dias</strong>
-      </div>
-      <div class="stat-card">
-        <span>Média diária (dias ativos)</span>
-        <strong id="dailyAvg">0 g</strong>
-      </div>
-    </div>
+  <main class="page-wrapper">
+    <!-- SIMULADOR DE PROGRAMAÇÃO DO DISPENSADOR -->
+    <section id="simulador" class="card-section">
+      <span class="kicker">Demonstração Prática</span>
+      <h1>Simulador de Programação do Dispensador</h1>
+      <p class="lead">
+        Experimente configurar um horário e a quantidade de ração em gramas como faria no painel de controlo do projeto.
+      </p>
 
-    <div class="calendar-card">
-      <div class="calendar-top">
-        <button id="prevMonth">◀ Anterior</button>
-        <h2 id="monthTitle">Mês Ano</h2>
-        <button id="nextMonth">Seguinte ▶</button>
+      <div class="sim-layout">
+        <form id="simForm" class="panel">
+          <div class="field">
+            <label for="nomeRefeicao">Nome da Refeição</label>
+            <input type="text" id="nomeRefeicao" value="Pequeno-Almoço" required />
+          </div>
+
+          <div class="field">
+            <label for="horaProgramada">Horário Programado</label>
+            <input type="time" id="horaProgramada" value="08:30" required />
+          </div>
+
+          <div class="field">
+            <div class="slider-top">
+              <label for="qtdRacao" style="margin: 0;">Quantidade de Ração</label>
+              <span class="slider-val" id="qtdTexto">45 g</span>
+            </div>
+            <input type="range" id="qtdRacao" min="10" max="150" step="5" value="45" />
+            <div class="slider-ticks">
+              <span>10g (Lanche)</span>
+              <span>80g (Média)</span>
+              <span>150g (Máx)</span>
+            </div>
+          </div>
+
+          <div class="form-btns">
+            <button type="submit" class="btn-green">+ Agendar Horário</button>
+            <button type="button" id="btnLibertar" class="btn-dark">Libertar Agora</button>
+          </div>
+        </form>
+
+        <div class="right-stack">
+          <div class="panel status-row">
+            <div>
+              <div class="mini-label">Estado do Sistema</div>
+              <div class="status-active" id="estadoSistema">Em espera — Próxima dose programada</div>
+            </div>
+            <div class="daily-box">
+              <span>Total Diário Programado</span>
+              <strong id="totalDiario">125 g</strong>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="list-head">
+              <h3>Horários Programados no Pote</h3>
+              <span>Ativo</span>
+            </div>
+            <div class="meal-list" id="listaRefeicoes"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALENDÁRIO MENSAL DE CONSUMO -->
+    <section id="calendario" class="card-section">
+      <div class="cal-header">
+        <div>
+          <span class="kicker">Histórico Mensal</span>
+          <h2>Calendário de Consumo</h2>
+          <p class="lead" style="margin: 0;">
+            Dias em que o gato comeu e quantidade total de ração consumida durante o mês.
+          </p>
+        </div>
+
+        <div class="month-switcher">
+          <button type="button" id="mesAnterior" class="btn-dark">◀</button>
+          <strong id="mesAtualLabel">Mês Ano</strong>
+          <button type="button" id="mesSeguinte" class="btn-dark">▶</button>
+        </div>
       </div>
 
-      <div class="weekdays">
+      <div class="summary-grid">
+        <div class="summary-card">
+          <span>Total Consumido no Mês</span>
+          <strong id="resumoTotalMes">0 g</strong>
+        </div>
+        <div class="summary-card">
+          <span>Dias em que Comeu</span>
+          <strong id="resumoDiasComeu">0 dias</strong>
+        </div>
+        <div class="summary-card">
+          <span>Média por Dia Ativo</span>
+          <strong id="resumoMediaDia">0 g</strong>
+        </div>
+      </div>
+
+      <div class="week-row">
         <div>Seg</div>
         <div>Ter</div>
         <div>Qua</div>
@@ -266,160 +651,206 @@
         <div>Sáb</div>
         <div>Dom</div>
       </div>
-      <div class="days-grid" id="daysGrid"></div>
-    </div>
 
-    <div class="detail-box" id="dayDetail">
-      <h2>Detalhes do dia</h2>
-      <p style="color: var(--muted);">Clica num dia do calendário para ver quanto o gato comeu.</p>
-    </div>
+      <div class="days-matrix" id="grelhaCalendario"></div>
 
-    <div class="esp-config">
-      <input type="text" id="espUrl" placeholder="Ex.: http://192.168.1.50/consumo" />
-      <button id="syncEspBtn">Sincronizar com ESP32</button>
-    </div>
-  </div>
+      <div class="cal-bottom">
+        <div id="infoDiaSelecionado">Clica num dia do calendário para ver quanto o gato comeu.</div>
+        <div class="log-controls">
+          <input type="number" id="gramasManual" min="5" max="300" step="5" value="30" />
+          <button type="button" id="btnRegistarDia" class="btn-dark">+ Registar no Dia</button>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <script>
-    // Estrutura esperada do ESP32 (ou API):
-    // { "2026-11-01": 65, "2026-11-02": 58, "2026-11-04": 70 }
-    let consumoPorDia = JSON.parse(localStorage.getItem("consumoGato")) || {
-      "2026-11-01": 65,
-      "2026-11-02": 52,
-      "2026-11-03": 68,
-      "2026-11-05": 60,
-      "2026-11-06": 45
+    // --- SIMULADOR ---
+    let horarios = [
+      { id: 1, nome: "Manhã", hora: "08:00", gramas: 40 },
+      { id: 2, nome: "Tarde", hora: "14:30", gramas: 40 },
+      { id: 3, nome: "Noite", hora: "20:30", gramas: 45 }
+    ];
+
+    const sliderRacao = document.getElementById("qtdRacao");
+    const qtdTexto = document.getElementById("qtdTexto");
+    const simForm = document.getElementById("simForm");
+    const listaRefeicoes = document.getElementById("listaRefeicoes");
+    const totalDiario = document.getElementById("totalDiario");
+    const estadoSistema = document.getElementById("estadoSistema");
+    const btnLibertar = document.getElementById("btnLibertar");
+
+    sliderRacao.addEventListener("input", () => {
+      qtdTexto.textContent = `${sliderRacao.value} g`;
+    });
+
+    function pintarHorarios() {
+      listaRefeicoes.innerHTML = "";
+      let soma = 0;
+
+      horarios.forEach((h) => {
+        soma += Number(h.gramas);
+        const div = document.createElement("div");
+        div.className = "meal-item";
+        div.innerHTML = `
+          <div class="meal-left">
+            <span class="hora-tag">${h.hora}</span>
+            <div>
+              <div class="meal-name">${h.nome}</div>
+              <div class="meal-portion">Porção programada: <strong>${h.gramas}g</strong></div>
+            </div>
+          </div>
+          <button type="button" class="btn-trash" data-id="${h.id}" title="Apagar">🗑</button>
+        `;
+        listaRefeicoes.appendChild(div);
+      });
+
+      totalDiario.textContent = `${soma} g`;
+    }
+
+    listaRefeicoes.addEventListener("click", (e) => {
+      const btn = e.target.closest(".btn-trash");
+      if (!btn) return;
+      horarios = horarios.filter((h) => h.id !== Number(btn.dataset.id));
+      pintarHorarios();
+    });
+
+    simForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nome = document.getElementById("nomeRefeicao").value.trim() || "Refeição";
+      const hora = document.getElementById("horaProgramada").value || "12:00";
+      const gramas = Number(sliderRacao.value);
+
+      horarios.push({ id: Date.now(), nome, hora, gramas });
+      horarios.sort((a, b) => a.hora.localeCompare(b.hora));
+      pintarHorarios();
+      estadoSistema.textContent = `Agendado: ${nome} (${gramas}g às ${hora})`;
+    });
+
+    // --- CALENDÁRIO ---
+    const CHAVE_STORAGE = "petfeed_auto_cal_v1";
+    const agora = new Date();
+    const anoRef = agora.getFullYear();
+    const mesRef = String(agora.getMonth() + 1).padStart(2, "0");
+
+    const dadosBase = {
+      [`${anoRef}-${mesRef}-03`]: 55,
+      [`${anoRef}-${mesRef}-07`]: 65,
+      [`${anoRef}-${mesRef}-11`]: 45,
+      [`${anoRef}-${mesRef}-16`]: 70,
+      [`${anoRef}-${mesRef}-22`]: 60
     };
 
-    let dataAtual = new Date();
-    let diaSelecionado = null;
+    const registos = JSON.parse(localStorage.getItem(CHAVE_STORAGE)) || dadosBase;
+    let mesExibido = new Date(agora.getFullYear(), agora.getMonth(), 1);
 
-    const monthTitle = document.getElementById("monthTitle");
-    const daysGrid = document.getElementById("daysGrid");
-    const monthTotalEl = document.getElementById("monthTotal");
-    const daysAteEl = document.getElementById("daysAte");
-    const dailyAvgEl = document.getElementById("dailyAvg");
-    const dayDetailEl = document.getElementById("dayDetail");
-    const espStatusEl = document.getElementById("espStatus");
-
-    function formatKey(year, monthIndex, day) {
-      const m = String(monthIndex + 1).padStart(2, "0");
-      const d = String(day).padStart(2, "0");
-      return `${year}-${m}-${d}`;
+    function dataISO(ano, mesIdx, dia) {
+      return `${ano}-${String(mesIdx + 1).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
     }
 
-    function renderCalendar() {
-      const year = dataAtual.getFullYear();
-      const month = dataAtual.getMonth();
+    const hojeISO = dataISO(agora.getFullYear(), agora.getMonth(), agora.getDate());
+    let diaEscolhido = hojeISO;
 
-      const nomeMes = dataAtual.toLocaleDateString("pt-PT", { month: "long", year: "numeric" });
-      monthTitle.textContent = nomeMes.charAt(0).toUpperCase() + nomeMes.slice(1);
+    const mesAtualLabel = document.getElementById("mesAtualLabel");
+    const grelhaCalendario = document.getElementById("grelhaCalendario");
+    const resumoTotalMes = document.getElementById("resumoTotalMes");
+    const resumoDiasComeu = document.getElementById("resumoDiasComeu");
+    const resumoMediaDia = document.getElementById("resumoMediaDia");
+    const infoDiaSelecionado = document.getElementById("infoDiaSelecionado");
 
-      daysGrid.innerHTML = "";
+    function mostrarInfoDia(iso) {
+      const g = Number(registos[iso] || 0);
+      infoDiaSelecionado.innerHTML = g > 0
+        ? `Dia <strong>${iso}</strong>: o gato comeu <strong>${g} g</strong> de ração.`
+        : `Dia <strong>${iso}</strong>: sem registo de consumo de ração.`;
+    }
 
-      const primeiroDiaSemana = (new Date(year, month, 1).getDay() + 6) % 7; // Segunda = 0
-      const totalDiasMes = new Date(year, month + 1, 0).getDate();
+    function pintarCalendario() {
+      const ano = mesExibido.getFullYear();
+      const mes = mesExibido.getMonth();
+
+      const nomeMes = mesExibido.toLocaleDateString("pt-PT", { month: "long", year: "numeric" });
+      mesAtualLabel.textContent = nomeMes.charAt(0).toUpperCase() + nomeMes.slice(1);
+      grelhaCalendario.innerHTML = "";
+
+      const primeiroDia = (new Date(ano, mes, 1).getDay() + 6) % 7;
+      const totalDias = new Date(ano, mes + 1, 0).getDate();
 
       let totalMes = 0;
-      let diasQueComeu = 0;
+      let diasAtivos = 0;
 
-      for (let i = 0; i < primeiroDiaSemana; i++) {
-        const vazio = document.createElement("div");
-        vazio.className = "day-cell empty";
-        daysGrid.appendChild(vazio);
+      for (let i = 0; i < primeiroDia; i++) {
+        const blank = document.createElement("div");
+        blank.className = "day-box blank";
+        grelhaCalendario.appendChild(blank);
       }
 
-      for (let dia = 1; dia <= totalDiasMes; dia++) {
-        const key = formatKey(year, month, dia);
-        const gramas = Number(consumoPorDia[key] || 0);
+      for (let d = 1; d <= totalDias; d++) {
+        const iso = dataISO(ano, mes, d);
+        const g = Number(registos[iso] || 0);
 
-        if (gramas > 0) {
-          totalMes += gramas;
-          diasQueComeu++;
+        if (g > 0) {
+          totalMes += g;
+          diasAtivos++;
         }
 
-        const cell = document.createElement("div");
-        cell.className = "day-cell";
-        if (gramas > 0) cell.classList.add("ate");
-        if (diaSelecionado === key) cell.classList.add("selected");
+        const box = document.createElement("div");
+        box.className = "day-box";
+        if (g > 0) box.classList.add("fed");
+        if (diaEscolhido === iso) box.classList.add("picked");
 
-        cell.innerHTML = `
-          <div class="day-number">${dia}</div>
-          ${
-            gramas > 0
-              ? `<div class="day-grams">${gramas} g</div>`
-              : `<div class="day-none">Sem registo</div>`
-          }
+        box.innerHTML = `
+          <span class="num-label">${d}</span>
+          ${g > 0 ? `<span class="grams-label">${g} g</span>` : `<span class="empty-label">—</span>`}
         `;
 
-        cell.addEventListener("click", () => {
-          diaSelecionado = key;
-          renderCalendar();
-          mostrarDetalheDia(key, gramas);
+        box.addEventListener("click", () => {
+          diaEscolhido = iso;
+          pintarCalendario();
+          mostrarInfoDia(iso);
         });
 
-        daysGrid.appendChild(cell);
+        grelhaCalendario.appendChild(box);
       }
 
-      monthTotalEl.textContent = `${totalMes} g`;
-      daysAteEl.textContent = `${diasQueComeu} ${diasQueComeu === 1 ? "dia" : "dias"}`;
-      dailyAvgEl.textContent = diasQueComeu > 0 ? `${Math.round(totalMes / diasQueComeu)} g` : "0 g";
+      resumoTotalMes.textContent = `${totalMes} g`;
+      resumoDiasComeu.textContent = `${diasAtivos} ${diasAtivos === 1 ? "dia" : "dias"}`;
+      resumoMediaDia.textContent = diasAtivos > 0 ? `${Math.round(totalMes / diasAtivos)} g` : "0 g";
+      mostrarInfoDia(diaEscolhido);
     }
 
-    function mostrarDetalheDia(key, gramas) {
-      if (gramas > 0) {
-        dayDetailEl.innerHTML = `
-          <h2>Dia ${key}</h2>
-          <p>O gato comeu <strong>${gramas} g</strong> de ração neste dia.</p>
-        `;
-      } else {
-        dayDetailEl.innerHTML = `
-          <h2>Dia ${key}</h2>
-          <p style="color: var(--muted);">Não há registo de consumo de ração neste dia.</p>
-        `;
-      }
+    function somarConsumo(iso, gramas) {
+      const val = Number(gramas);
+      if (!iso || isNaN(val) || val <= 0) return;
+      registos[iso] = Number(registos[iso] || 0) + val;
+      localStorage.setItem(CHAVE_STORAGE, JSON.stringify(registos));
+      diaEscolhido = iso;
+      pintarCalendario();
     }
 
-    // Buscar dados JSON do ESP32 (ex.: endpoint /consumo)
-    async function sincronizarESP32() {
-      const url = document.getElementById("espUrl").value.trim();
-      if (!url) {
-        alert("Insere o URL do ESP32 (ex.: http://192.168.1.50/consumo)");
-        return;
-      }
-
-      try {
-        espStatusEl.textContent = "A sincronizar...";
-        const resposta = await fetch(url, { cache: "no-store" });
-        if (!resposta.ok) throw new Error("Falha na resposta do ESP32");
-
-        const dados = await resposta.json();
-        // Espera um objeto { "YYYY-MM-DD": gramas }
-        consumoPorDia = { ...consumoPorDia, ...dados };
-        localStorage.setItem("consumoGato", JSON.stringify(consumoPorDia));
-
-        espStatusEl.textContent = "● ESP32 Ligado";
-        renderCalendar();
-      } catch (err) {
-        console.error(err);
-        espStatusEl.textContent = "● Erro ao ligar ao ESP32";
-        alert("Não foi possível obter dados do ESP32. Verifica o IP e o CORS.");
-      }
-    }
-
-    document.getElementById("prevMonth").addEventListener("click", () => {
-      dataAtual.setMonth(dataAtual.getMonth() - 1);
-      renderCalendar();
+    btnLibertar.addEventListener("click", () => {
+      const gramas = Number(sliderRacao.value);
+      estadoSistema.textContent = `Ração libertada: ${gramas}g registados em ${hojeISO}`;
+      somarConsumo(hojeISO, gramas);
     });
 
-    document.getElementById("nextMonth").addEventListener("click", () => {
-      dataAtual.setMonth(dataAtual.getMonth() + 1);
-      renderCalendar();
+    document.getElementById("btnRegistarDia").addEventListener("click", () => {
+      const gramas = Number(document.getElementById("gramasManual").value);
+      somarConsumo(diaEscolhido || hojeISO, gramas);
     });
 
-    document.getElementById("syncEspBtn").addEventListener("click", sincronizarESP32);
+    document.getElementById("mesAnterior").addEventListener("click", () => {
+      mesExibido.setMonth(mesExibido.getMonth() - 1);
+      pintarCalendario();
+    });
 
-    renderCalendar();
+    document.getElementById("mesSeguinte").addEventListener("click", () => {
+      mesExibido.setMonth(mesExibido.getMonth() + 1);
+      pintarCalendario();
+    });
+
+    pintarHorarios();
+    pintarCalendario();
   </script>
 </body>
 </html>

@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PetFeed Auto — Projeto PAP</title>
   <style>
     :root {
-      --bg-page: #060b14;
-      --bg-surface: #0e1626;
-      --bg-panel: #131d31;
-      --bg-input: #0a101d;
+      --bg-page: #050a14;
+      --bg-surface: #0c1424;
+      --bg-panel: #111b2e;
+      --bg-input: #080e1a;
       --border: #1e293b;
-      --border-soft: #26344d;
+      --border-soft: #28364f;
       --text: #f8fafc;
       --muted: #94a3b8;
       --green: #10b981;
@@ -19,6 +19,24 @@
       --green-text: #34d399;
       --green-bg: rgba(16, 185, 129, 0.14);
       --green-border: rgba(16, 185, 129, 0.35);
+      --nav-bg: rgba(5, 10, 20, 0.88);
+    }
+
+    html[data-theme="light"] {
+      --bg-page: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-panel: #f8fafc;
+      --bg-input: #ffffff;
+      --border: #e2e8f0;
+      --border-soft: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --green: #059669;
+      --green-hover: #047857;
+      --green-text: #059669;
+      --green-bg: rgba(16, 185, 129, 0.12);
+      --green-border: rgba(5, 150, 105, 0.3);
+      --nav-bg: rgba(241, 245, 249, 0.9);
     }
 
     * {
@@ -36,20 +54,21 @@
       background: var(--bg-page);
       color: var(--text);
       line-height: 1.5;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    /* TOPBAR */
-    .topbar {
+    /* NAVBAR */
+    .navbar {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(6, 11, 20, 0.92);
-      backdrop-filter: blur(10px);
+      z-index: 50;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
-    .topbar-inner {
-      max-width: 1180px;
+    .nav-inner {
+      max-width: 1200px;
       margin: 0 auto;
       padding: 14px 24px;
       display: flex;
@@ -59,36 +78,36 @@
       flex-wrap: wrap;
     }
 
-    .logo {
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      color: var(--text);
       text-decoration: none;
+      color: var(--text);
       font-weight: 800;
       font-size: 1.05rem;
     }
 
-    .logo-badge {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
+    .brand-box {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
       background: var(--green-bg);
       border: 1px solid var(--green-border);
       color: var(--green);
       display: grid;
       place-items: center;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
     }
 
-    .nav-menu {
+    .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 20px;
       flex-wrap: wrap;
     }
 
-    .nav-menu a {
+    .nav-links a {
       color: var(--muted);
       text-decoration: none;
       font-size: 0.88rem;
@@ -96,16 +115,39 @@
       transition: color 0.15s ease;
     }
 
-    .nav-menu a:hover {
+    .nav-links a:hover {
       color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--green);
     }
 
     .btn-green {
       background: var(--green);
-      color: #03150e;
+      color: #04140e;
       border: none;
       border-radius: 8px;
-      padding: 10px 16px;
+      padding: 9px 16px;
       font-weight: 700;
       font-size: 0.88rem;
       cursor: pointer;
@@ -123,37 +165,59 @@
     }
 
     .btn-dark {
-      background: #1e293b;
-      color: #cbd5e1;
-      border: 1px solid #2d3b52;
+      background: var(--bg-panel);
+      color: var(--text);
+      border: 1px solid var(--border-soft);
       border-radius: 8px;
       padding: 10px 16px;
       font-weight: 700;
       font-size: 0.88rem;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     .btn-dark:hover {
-      background: #27354c;
       border-color: var(--green);
-      color: var(--text);
     }
 
-    /* WRAPPER */
-    .page-wrapper {
-      max-width: 1180px;
+    /* SECTIONS */
+    .main-wrap {
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 36px 24px 64px;
+      padding: 36px 24px 72px;
       display: grid;
-      gap: 32px;
+      gap: 36px;
     }
 
-    .card-section {
+    .hero-banner {
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px;
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-banner h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .hero-banner p {
+      color: var(--muted);
+      max-width: 640px;
+      font-size: 0.95rem;
+    }
+
+    .section-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px;
     }
 
     .kicker {
@@ -161,696 +225,21 @@
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--green);
-      margin-bottom: 8px;
+      color: var(--green-text);
       display: block;
+      margin-bottom: 8px;
     }
 
-    h1, h2 {
-      font-size: 1.6rem;
+    h2 {
+      font-size: 1.65rem;
       font-weight: 800;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
-    .lead {
+    .desc {
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       margin-bottom: 24px;
     }
 
-    /* SIMULADOR */
-    .sim-layout {
-      display: grid;
-      grid-template-columns: 1fr 1.05fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    @media (max-width: 860px) {
-      .sim-layout {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .panel {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-    }
-
-    .field {
-      margin-bottom: 16px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #cbd5e1;
-      margin-bottom: 7px;
-    }
-
-    .field input[type="text"],
-    .field input[type="time"],
-    .field input[type="number"] {
-      width: 100%;
-      background: var(--bg-input);
-      border: 1px solid var(--border-soft);
-      border-radius: 8px;
-      padding: 10px 12px;
-      color: var(--text);
-      font-size: 0.92rem;
-    }
-
-    .field input:focus {
-      outline: none;
-      border-color: var(--green);
-    }
-
-    .slider-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .slider-val {
-      color: var(--green-text);
-      font-weight: 800;
-      font-size: 0.9rem;
-    }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--green);
-      cursor: pointer;
-    }
-
-    .slider-ticks {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-
-    .form-btns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    .right-stack {
-      display: grid;
-      gap: 16px;
-    }
-
-    .status-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .mini-label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .status-active {
-      color: var(--green-text);
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-
-    .daily-box {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      text-align: right;
-    }
-
-    .daily-box span {
-      display: block;
-      font-size: 0.7rem;
-      color: var(--muted);
-    }
-
-    .daily-box strong {
-      font-size: 1.3rem;
-      color: var(--text);
-    }
-
-    .list-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .list-head h3 {
-      font-size: 0.92rem;
-      font-weight: 700;
-    }
-
-    .list-head span {
-      font-size: 0.76rem;
-      color: var(--green-text);
-      font-weight: 600;
-    }
-
-    .meal-list {
-      display: grid;
-      gap: 10px;
-    }
-
-    .meal-item {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .meal-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .hora-tag {
-      background: var(--green-bg);
-      border: 1px solid var(--green-border);
-      color: var(--green-text);
-      border-radius: 7px;
-      padding: 5px 9px;
-      font-size: 0.82rem;
-      font-weight: 800;
-    }
-
-    .meal-name {
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
-    .meal-portion {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .meal-portion strong {
-      color: var(--text);
-    }
-
-    .btn-trash {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      cursor: pointer;
-      padding: 6px;
-      border-radius: 6px;
-      font-size: 0.95rem;
-    }
-
-    .btn-trash:hover {
-      color: #f87171;
-      background: rgba(248, 113, 113, 0.12);
-    }
-
-    /* CALENDÁRIO */
-    .cal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-
-    .month-switcher {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .month-switcher strong {
-      min-width: 150px;
-      text-align: center;
-      font-size: 0.95rem;
-    }
-
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .summary-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-
-    .summary-card span {
-      display: block;
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    .summary-card strong {
-      display: block;
-      margin-top: 4px;
-      font-size: 1.3rem;
-      color: var(--text);
-    }
-
-    .week-row,
-    .days-matrix {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 8px;
-    }
-
-    .week-row div {
-      text-align: center;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--muted);
-      padding-bottom: 6px;
-    }
-
-    .day-box {
-      min-height: 74px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: border-color 0.15s ease, transform 0.12s ease;
-    }
-
-    .day-box:hover {
-      border-color: var(--green);
-      transform: translateY(-2px);
-    }
-
-    .day-box.blank {
-      background: transparent;
-      border-color: transparent;
-      cursor: default;
-    }
-
-    .day-box.blank:hover {
-      transform: none;
-    }
-
-    .day-box.fed {
-      background: rgba(16, 185, 129, 0.12);
-      border-color: var(--green-border);
-    }
-
-    .day-box.picked {
-      outline: 2px solid var(--green);
-    }
-
-    .num-label {
-      font-size: 0.84rem;
-      font-weight: 700;
-    }
-
-    .grams-label {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--green-text);
-    }
-
-    .empty-label {
-      font-size: 0.72rem;
-      color: #64748b;
-    }
-
-    .cal-bottom {
-      margin-top: 16px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.9rem;
-      color: #cbd5e1;
-    }
-
-    .log-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .log-controls input {
-      width: 85px;
-    }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="#simulador" class="logo">
-        <span class="logo-badge">🐾</span>
-        <span>PetFeed Auto</span>
-      </a>
-      <nav class="nav-menu">
-        <a href="#simulador">Simulador</a>
-        <a href="#calendario">Calendário</a>
-        <a href="#simulador" class="btn-green">Testar Demonstração</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="page-wrapper">
-    <!-- SIMULADOR DE PROGRAMAÇÃO DO DISPENSADOR -->
-    <section id="simulador" class="card-section">
-      <span class="kicker">Demonstração Prática</span>
-      <h1>Simulador de Programação do Dispensador</h1>
-      <p class="lead">
-        Experimente configurar um horário e a quantidade de ração em gramas como faria no painel de controlo do projeto.
-      </p>
-
-      <div class="sim-layout">
-        <form id="simForm" class="panel">
-          <div class="field">
-            <label for="nomeRefeicao">Nome da Refeição</label>
-            <input type="text" id="nomeRefeicao" value="Pequeno-Almoço" required />
-          </div>
-
-          <div class="field">
-            <label for="horaProgramada">Horário Programado</label>
-            <input type="time" id="horaProgramada" value="08:30" required />
-          </div>
-
-          <div class="field">
-            <div class="slider-top">
-              <label for="qtdRacao" style="margin: 0;">Quantidade de Ração</label>
-              <span class="slider-val" id="qtdTexto">45 g</span>
-            </div>
-            <input type="range" id="qtdRacao" min="10" max="150" step="5" value="45" />
-            <div class="slider-ticks">
-              <span>10g (Lanche)</span>
-              <span>80g (Média)</span>
-              <span>150g (Máx)</span>
-            </div>
-          </div>
-
-          <div class="form-btns">
-            <button type="submit" class="btn-green">+ Agendar Horário</button>
-            <button type="button" id="btnLibertar" class="btn-dark">Libertar Agora</button>
-          </div>
-        </form>
-
-        <div class="right-stack">
-          <div class="panel status-row">
-            <div>
-              <div class="mini-label">Estado do Sistema</div>
-              <div class="status-active" id="estadoSistema">Em espera — Próxima dose programada</div>
-            </div>
-            <div class="daily-box">
-              <span>Total Diário Programado</span>
-              <strong id="totalDiario">125 g</strong>
-            </div>
-          </div>
-
-          <div class="panel">
-            <div class="list-head">
-              <h3>Horários Programados no Pote</h3>
-              <span>Ativo</span>
-            </div>
-            <div class="meal-list" id="listaRefeicoes"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CALENDÁRIO MENSAL DE CONSUMO -->
-    <section id="calendario" class="card-section">
-      <div class="cal-header">
-        <div>
-          <span class="kicker">Histórico Mensal</span>
-          <h2>Calendário de Consumo</h2>
-          <p class="lead" style="margin: 0;">
-            Dias em que o gato comeu e quantidade total de ração consumida durante o mês.
-          </p>
-        </div>
-
-        <div class="month-switcher">
-          <button type="button" id="mesAnterior" class="btn-dark">◀</button>
-          <strong id="mesAtualLabel">Mês Ano</strong>
-          <button type="button" id="mesSeguinte" class="btn-dark">▶</button>
-        </div>
-      </div>
-
-      <div class="summary-grid">
-        <div class="summary-card">
-          <span>Total Consumido no Mês</span>
-          <strong id="resumoTotalMes">0 g</strong>
-        </div>
-        <div class="summary-card">
-          <span>Dias em que Comeu</span>
-          <strong id="resumoDiasComeu">0 dias</strong>
-        </div>
-        <div class="summary-card">
-          <span>Média por Dia Ativo</span>
-          <strong id="resumoMediaDia">0 g</strong>
-        </div>
-      </div>
-
-      <div class="week-row">
-        <div>Seg</div>
-        <div>Ter</div>
-        <div>Qua</div>
-        <div>Qui</div>
-        <div>Sex</div>
-        <div>Sáb</div>
-        <div>Dom</div>
-      </div>
-
-      <div class="days-matrix" id="grelhaCalendario"></div>
-
-      <div class="cal-bottom">
-        <div id="infoDiaSelecionado">Clica num dia do calendário para ver quanto o gato comeu.</div>
-        <div class="log-controls">
-          <input type="number" id="gramasManual" min="5" max="300" step="5" value="30" />
-          <button type="button" id="btnRegistarDia" class="btn-dark">+ Registar no Dia</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    // --- SIMULADOR ---
-    let horarios = [
-      { id: 1, nome: "Manhã", hora: "08:00", gramas: 40 },
-      { id: 2, nome: "Tarde", hora: "14:30", gramas: 40 },
-      { id: 3, nome: "Noite", hora: "20:30", gramas: 45 }
-    ];
-
-    const sliderRacao = document.getElementById("qtdRacao");
-    const qtdTexto = document.getElementById("qtdTexto");
-    const simForm = document.getElementById("simForm");
-    const listaRefeicoes = document.getElementById("listaRefeicoes");
-    const totalDiario = document.getElementById("totalDiario");
-    const estadoSistema = document.getElementById("estadoSistema");
-    const btnLibertar = document.getElementById("btnLibertar");
-
-    sliderRacao.addEventListener("input", () => {
-      qtdTexto.textContent = `${sliderRacao.value} g`;
-    });
-
-    function pintarHorarios() {
-      listaRefeicoes.innerHTML = "";
-      let soma = 0;
-
-      horarios.forEach((h) => {
-        soma += Number(h.gramas);
-        const div = document.createElement("div");
-        div.className = "meal-item";
-        div.innerHTML = `
-          <div class="meal-left">
-            <span class="hora-tag">${h.hora}</span>
-            <div>
-              <div class="meal-name">${h.nome}</div>
-              <div class="meal-portion">Porção programada: <strong>${h.gramas}g</strong></div>
-            </div>
-          </div>
-          <button type="button" class="btn-trash" data-id="${h.id}" title="Apagar">🗑</button>
-        `;
-        listaRefeicoes.appendChild(div);
-      });
-
-      totalDiario.textContent = `${soma} g`;
-    }
-
-    listaRefeicoes.addEventListener("click", (e) => {
-      const btn = e.target.closest(".btn-trash");
-      if (!btn) return;
-      horarios = horarios.filter((h) => h.id !== Number(btn.dataset.id));
-      pintarHorarios();
-    });
-
-    simForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const nome = document.getElementById("nomeRefeicao").value.trim() || "Refeição";
-      const hora = document.getElementById("horaProgramada").value || "12:00";
-      const gramas = Number(sliderRacao.value);
-
-      horarios.push({ id: Date.now(), nome, hora, gramas });
-      horarios.sort((a, b) => a.hora.localeCompare(b.hora));
-      pintarHorarios();
-      estadoSistema.textContent = `Agendado: ${nome} (${gramas}g às ${hora})`;
-    });
-
-    // --- CALENDÁRIO ---
-    const CHAVE_STORAGE = "petfeed_auto_cal_v1";
-    const agora = new Date();
-    const anoRef = agora.getFullYear();
-    const mesRef = String(agora.getMonth() + 1).padStart(2, "0");
-
-    const dadosBase = {
-      [`${anoRef}-${mesRef}-03`]: 55,
-      [`${anoRef}-${mesRef}-07`]: 65,
-      [`${anoRef}-${mesRef}-11`]: 45,
-      [`${anoRef}-${mesRef}-16`]: 70,
-      [`${anoRef}-${mesRef}-22`]: 60
-    };
-
-    const registos = JSON.parse(localStorage.getItem(CHAVE_STORAGE)) || dadosBase;
-    let mesExibido = new Date(agora.getFullYear(), agora.getMonth(), 1);
-
-    function dataISO(ano, mesIdx, dia) {
-      return `${ano}-${String(mesIdx + 1).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
-    }
-
-    const hojeISO = dataISO(agora.getFullYear(), agora.getMonth(), agora.getDate());
-    let diaEscolhido = hojeISO;
-
-    const mesAtualLabel = document.getElementById("mesAtualLabel");
-    const grelhaCalendario = document.getElementById("grelhaCalendario");
-    const resumoTotalMes = document.getElementById("resumoTotalMes");
-    const resumoDiasComeu = document.getElementById("resumoDiasComeu");
-    const resumoMediaDia = document.getElementById("resumoMediaDia");
-    const infoDiaSelecionado = document.getElementById("infoDiaSelecionado");
-
-    function mostrarInfoDia(iso) {
-      const g = Number(registos[iso] || 0);
-      infoDiaSelecionado.innerHTML = g > 0
-        ? `Dia <strong>${iso}</strong>: o gato comeu <strong>${g} g</strong> de ração.`
-        : `Dia <strong>${iso}</strong>: sem registo de consumo de ração.`;
-    }
-
-    function pintarCalendario() {
-      const ano = mesExibido.getFullYear();
-      const mes = mesExibido.getMonth();
-
-      const nomeMes = mesExibido.toLocaleDateString("pt-PT", { month: "long", year: "numeric" });
-      mesAtualLabel.textContent = nomeMes.charAt(0).toUpperCase() + nomeMes.slice(1);
-      grelhaCalendario.innerHTML = "";
-
-      const primeiroDia = (new Date(ano, mes, 1).getDay() + 6) % 7;
-      const totalDias = new Date(ano, mes + 1, 0).getDate();
-
-      let totalMes = 0;
-      let diasAtivos = 0;
-
-      for (let i = 0; i < primeiroDia; i++) {
-        const blank = document.createElement("div");
-        blank.className = "day-box blank";
-        grelhaCalendario.appendChild(blank);
-      }
-
-      for (let d = 1; d <= totalDias; d++) {
-        const iso = dataISO(ano, mes, d);
-        const g = Number(registos[iso] || 0);
-
-        if (g > 0) {
-          totalMes += g;
-          diasAtivos++;
-        }
-
-        const box = document.createElement("div");
-        box.className = "day-box";
-        if (g > 0) box.classList.add("fed");
-        if (diaEscolhido === iso) box.classList.add("picked");
-
-        box.innerHTML = `
-          <span class="num-label">${d}</span>
-          ${g > 0 ? `<span class="grams-label">${g} g</span>` : `<span class="empty-label">—</span>`}
-        `;
-
-        box.addEventListener("click", () => {
-          diaEscolhido = iso;
-          pintarCalendario();
-          mostrarInfoDia(iso);
-        });
-
-        grelhaCalendario.appendChild(box);
-      }
-
-      resumoTotalMes.textContent = `${totalMes} g`;
-      resumoDiasComeu.textContent = `${diasAtivos} ${diasAtivos === 1 ? "dia" : "dias"}`;
-      resumoMediaDia.textContent = diasAtivos > 0 ? `${Math.round(totalMes / diasAtivos)} g` : "0 g";
-      mostrarInfoDia(diaEscolhido);
-    }
-
-    function somarConsumo(iso, gramas) {
-      const val = Number(gramas);
-      if (!iso || isNaN(val) || val <= 0) return;
-      registos[iso] = Number(registos[iso] || 0) + val;
-      localStorage.setItem(CHAVE_STORAGE, JSON.stringify(registos));
-      diaEscolhido = iso;
-      pintarCalendario();
-    }
-
-    btnLibertar.addEventListener("click", () => {
-      const gramas = Number(sliderRacao.value);
-      estadoSistema.textContent = `Ração libertada: ${gramas}g registados em ${hojeISO}`;
-      somarConsumo(hojeISO, gramas);
-    });
-
-    document.getElementById("btnRegistarDia").addEventListener("click", () => {
-      const gramas = Number(document.getElementById("gramasManual").value);
-      somarConsumo(diaEscolhido || hojeISO, gramas);
-    });
-
-    document.getElementById("mesAnterior").addEventListener("click", () => {
-      mesExibido.setMonth(mesExibido.getMonth() - 1);
-      pintarCalendario();
-    });
-
-    document.getElementById("mesSeguinte").addEventListener("click", () => {
-      mesExibido.setMonth(mesExibido.getMonth() + 1);
-      pintarCalendario();
-    });
-
-    pintarHorarios();
-    pintarCalendario();
-  </script>
-</body>
-</html>
+    /* COMO
